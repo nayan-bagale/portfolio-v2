@@ -12,10 +12,18 @@ export type SocialLink = {
 };
 
 export type Role = {
+  /** "Mon YYYY – Mon YYYY", or "Mon YYYY – Now" for the current role. Durations are computed from it. */
   period: string;
   type: string;
   title: string;
+  /** Roles with the same company name are grouped under one company header. */
   company: string;
+  /** Registered company name when `company` is a product or brand, shown in the meta line. Optional. */
+  legalName?: string;
+  /** City shown next to the company. Optional. */
+  location?: string;
+  /** Company logo path in /public, such as "/logos/centralogic.png". Without it the initials are shown. */
+  logo?: string;
   summary?: string;
   highlights?: string[];
   stack: string[];
@@ -39,6 +47,13 @@ export type Project = {
   code?: string;
   /** Uses the dark, inverted card. */
   featured?: boolean;
+  /**
+   * GIF or image shown in a browser frame; the card then spans two columns.
+   * `src` is a path in /public, such as "/projects/skydock.gif". Without `src` a placeholder is shown.
+   */
+  preview?: { src?: string; alt: string; placeholder: string };
+  /** Keeps the project in content but leaves it off the site. */
+  hidden?: boolean;
 };
 
 export type PullRequest = {

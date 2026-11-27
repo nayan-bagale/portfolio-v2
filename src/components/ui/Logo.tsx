@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2.5 font-head leading-4 font-semibold" aria-label={`${site.name}, home`}>
-      <span className="grid size-[30px] place-items-center rounded-lg bg-accent text-[15px] text-on-accent" aria-hidden>
+      <span className="grid size-[30px] place-items-center rounded-lg bg-accent text-small text-on-accent" aria-hidden>
         {site.firstName.charAt(0)}
       </span>
       <span>

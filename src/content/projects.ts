@@ -10,9 +10,15 @@ export const projects: Project[] = [
     live: "https://skydock.nayanbagale.me/",
     code: "https://github.com/nayan-bagale/SkyDock",
     featured: true,
+    // PLACEHOLDER: add the recording as public/projects/skydock.gif and set src: "/projects/skydock.gif".
+    preview: {
+      alt: "Screen recording of Skydock running in the browser",
+      placeholder: "GIF preview coming soon",
+    },
   },
   {
     name: "Nex Ed",
+    hidden: true,
     category: "Education",
     description:
       "A virtual classroom platform with real time communication, automated attendance tracking, and analytics. It supports live video classes and resource sharing.",
@@ -22,6 +28,7 @@ export const projects: Project[] = [
   },
   {
     name: "ModernUI",
+    hidden: true,
     category: "UI library",
     description:
       "A UI component library built with Next.js, Tailwind CSS, Framer Motion, and TypeScript. Developers copy and paste animated, professional components straight into their projects.",
@@ -30,6 +37,7 @@ export const projects: Project[] = [
   },
   {
     name: "ToDo List",
+    hidden: true,
     category: "Productivity",
     description:
       "A simple to do app where users add tasks, mark them complete, and delete them, with user authentication.",

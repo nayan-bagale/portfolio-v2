@@ -24,8 +24,8 @@ export function SkillCard({ skill, index }: { skill: SkillGroup; index: number }
       >
         <Icon name={skill.icon} className="size-5" />
       </span>
-      <h3 className="mb-2 font-head text-2xl leading-[30px] font-semibold tracking-[-0.03em]">{skill.title}</h3>
-      <p className={cn("text-[15px] leading-6", featured ? "text-on-accent/80" : "text-body")}>{skill.description}</p>
+      <h3 className="mb-2 font-head text-card-title">{skill.title}</h3>
+      <p className={cn("text-small", featured ? "text-on-accent/80" : "text-body")}>{skill.description}</p>
       <PillList items={skill.items} tone={featured ? "onAccent" : "default"} className="mt-auto pt-6" />
     </div>
   );

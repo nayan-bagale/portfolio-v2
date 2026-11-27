@@ -6,7 +6,6 @@ import {
   OpenSourceSection,
   ProjectsSection,
   SkillsSection,
-  TaglineSection,
   WritingSection,
 } from "./components";
 
@@ -16,7 +15,6 @@ export function HomePage() {
     <>
       <Hero />
       <MarqueeBand />
-      <TaglineSection />
       <ExperienceSection />
       <SkillsSection />
       <ProjectsSection />

@@ -7,9 +7,9 @@ import { contactHref, site } from "@/content/site";
 /** Dark closing block with the portrait and the contact buttons. */
 export function ContactSection() {
   return (
-    <section id="contact" className="px-4 md:px-6">
+    <section id="contact" className="px-4 pt-12 md:px-6 md:pt-0">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-24 text-center text-bg min-[900px]:px-16 min-[900px]:text-left">
+        <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-16 text-center md:py-20 lg:py-24 text-bg min-[900px]:px-16 min-[900px]:text-left">
           <div
             className="pointer-events-none absolute -inset-[40%]"
             style={{
@@ -29,11 +29,11 @@ export function ContactSection() {
             />
             <div>
               <Kicker className="justify-center text-bg/60 min-[900px]:justify-start">{contact.kicker}</Kicker>
-              <h2 className="font-head text-[38px] leading-[42px] font-semibold tracking-[-0.03em] min-[900px]:text-[60px] min-[900px]:leading-[62px]">
+              <h2 className="font-head text-title">
                 {contact.title.before}
                 <Accent>{contact.title.accent}</Accent>
               </h2>
-              <p className="mx-auto mt-6 max-w-[560px] text-bg/70 min-[900px]:mx-0 min-[900px]:text-lg min-[900px]:leading-[30px]">
+              <p className="mx-auto mt-6 max-w-[560px] text-lead text-bg/70 min-[900px]:mx-0">
                 {contact.text}
               </p>
               <div className="mt-9 flex flex-wrap justify-center gap-3 min-[900px]:justify-start">

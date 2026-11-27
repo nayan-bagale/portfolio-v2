@@ -14,7 +14,7 @@ export function Pill({ children, tone = "default" }: { children: ReactNode; tone
   return (
     <span
       className={cn(
-        "rounded-full border px-2.5 py-1 font-mono text-[10.5px] leading-4 font-medium tracking-[0.06em] uppercase",
+        "rounded-full border px-2.5 py-1 font-mono text-label tracking-[0.06em] uppercase",
         tones[tone],
       )}
     >

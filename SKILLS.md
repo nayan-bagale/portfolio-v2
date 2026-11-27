@@ -22,12 +22,14 @@ Follow these recipes so new work matches the existing system. Background referen
 - Never write `dark:`. Never write a hex value in a component.
 - Inverted block (dark in light mode, light in dark mode): `bg-ink text-bg`, secondary text `text-bg/70`,
   borders `border-bg/25`, buttons with `tone="inverse"`, pills with `tone="inverse"`.
-- Type: headings `font-head font-semibold tracking-[-0.03em]`; body is the default; labels and tags
-  `font-mono uppercase` with wide tracking; the accent word in a heading is `<Accent>`.
+- Type: only the scale classes from `docs/design-system.md` (`text-display`, `text-title`, `text-subtitle`,
+  `text-card-title`, `text-lead`, `text-small`, `text-caption`, `text-label`). Never `text-[NNpx]`.
+  Headings are `font-head text-title` (or another heading class); body is the default; labels and tags
+  `font-mono text-label uppercase` with wide tracking; the accent word in a heading is `<Accent>`.
 - Shape: cards `rounded-3xl border`, buttons and pills `rounded-full`.
 - Motion: `transition duration-500 ease-expo` on cards, `duration-300 ease-expo` on colour changes.
   Hover lift is `hover:-translate-y-1` or `-translate-y-1.5`.
-- Layout: wrap section content in `<Container>`. Home content sections use `py-24`. Grids use `gap-4`.
+- Layout: wrap section content in `<Container>`. Home content sections use `section-y`. Grids use `gap-4`.
 
 ## Recipe: new component
 
@@ -46,7 +48,7 @@ Follow these recipes so new work matches the existing system. Background referen
    ```tsx
    export function ExampleSection() {
      return (
-       <section id="example" className="py-24">
+       <section id="example" className="section-y">
          <Container>
            <SectionHeader kicker="Example" title={<>Plain words <Accent>accent words.</Accent></>} />
            <div className="grid gap-4 md:grid-cols-2">

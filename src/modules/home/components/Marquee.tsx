@@ -24,16 +24,16 @@ export function Marquee({ items, separator = "✦", reverse = false, size = "lg"
           <span
             key={copy}
             className={cn(
-              "flex items-center gap-7 pr-7 whitespace-nowrap",
+              "flex items-center gap-4 pr-4 whitespace-nowrap md:gap-7 md:pr-7",
               size === "lg"
-                ? "font-head text-[28px] leading-8 font-medium tracking-[-0.02em]"
-                : "font-mono text-base font-medium tracking-[0.2em] text-muted uppercase",
+                ? "font-head text-small font-medium tracking-[-0.02em] md:text-card-title"
+                : "font-mono text-caption font-medium tracking-[0.18em] text-muted uppercase md:text-base md:tracking-[0.2em]",
             )}
           >
             {items.map((item) => (
               <Fragment key={item}>
                 {item}
-                <i className="text-lg text-accent not-italic">{separator}</i>
+                <i className="text-sm text-accent not-italic md:text-lg">{separator}</i>
               </Fragment>
             ))}
           </span>

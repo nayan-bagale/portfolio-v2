@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 
 export default function BookPage() {
   return (
-    <section className="pt-40 pb-16">
+    <section className="pt-32 pb-16 md:pt-40">
       <Container>
         <Kicker>{booking.kicker}</Kicker>
         <SectionTitle as="h1">
           {booking.title.before}
           <Accent>{booking.title.accent}</Accent>
         </SectionTitle>
-        <p className="mt-6 max-w-[560px] text-lg leading-[30px] text-body">{booking.intro}</p>
+        <p className="mt-6 max-w-[560px] text-lead text-body">{booking.intro}</p>
         <div className="mt-14">
           <BookingEmbed />
         </div>

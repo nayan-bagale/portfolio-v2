@@ -12,7 +12,7 @@ type Props = {
 /** Kicker, heading and optional side note that open every section. */
 export function SectionHeader({ kicker, title, aside }: Props) {
   return (
-    <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+    <div className="mb-10 flex flex-wrap md:mb-12 items-end justify-between gap-6">
       <div>
         <Reveal>
           <Kicker>{kicker}</Kicker>
@@ -23,7 +23,7 @@ export function SectionHeader({ kicker, title, aside }: Props) {
       </div>
       {aside && (
         <Reveal>
-          <p className="max-w-[300px] text-sm leading-[22px] text-muted">{aside}</p>
+          <p className="max-w-[300px] text-small text-muted md:text-sm md:leading-[22px]">{aside}</p>
         </Reveal>
       )}
     </div>

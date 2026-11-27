@@ -25,8 +25,8 @@ const styles = {
 } as const;
 
 const sizes = {
-  md: "px-7 py-4 text-sm leading-5",
-  sm: "px-[18px] py-2.5 text-[13px] leading-5",
+  md: "px-5 py-3 text-caption md:px-7 md:py-4 md:text-sm md:leading-5",
+  sm: "px-[18px] py-2.5 text-caption",
 } as const;
 
 const arrows = {

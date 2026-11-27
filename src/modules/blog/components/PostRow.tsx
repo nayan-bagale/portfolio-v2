@@ -11,14 +11,14 @@ export function PostRow({ post }: { post: Post }) {
   const meta = [post.topic, post.date].filter(Boolean).join(" · ");
   const content = (
     <>
-      <span className="font-mono text-[11px] font-medium tracking-[0.15em] text-muted uppercase">{meta}</span>
+      <span className="font-mono text-label tracking-[0.15em] text-muted uppercase">{meta}</span>
       <div>
-        <h3 className="font-head text-[28px] leading-[34px] font-semibold tracking-[-0.03em] transition-colors duration-300 ease-expo group-hover:text-accent">
+        <h3 className="font-head text-card-title transition-colors duration-300 ease-expo group-hover:text-accent">
           {post.title}
         </h3>
-        <p className="mt-2 max-w-[640px] text-body">{post.summary}</p>
+        <p className="mt-2 max-w-[640px] text-small text-body md:text-base md:leading-[26px]">{post.summary}</p>
       </div>
-      <span className="font-mono text-[11px] font-medium tracking-[0.15em] text-accent uppercase">Read ↗</span>
+      <span className="font-mono text-label tracking-[0.15em] text-accent uppercase">Read ↗</span>
     </>
   );
 

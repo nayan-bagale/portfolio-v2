@@ -56,24 +56,39 @@ in `@theme inline` as `--color-<name>: var(--<name>);`.
 
 | Role             | Font               | Tailwind      | Typical classes                                                        |
 | ---------------- | ------------------ | ------------- | ---------------------------------------------------------------------- |
-| Headings         | Space Grotesk      | `font-head`   | `font-semibold tracking-[-0.03em]`                                     |
+| Headings         | Space Grotesk      | `font-head`   | `font-head text-title` (the scale class sets weight and tracking)      |
 | Body             | Inter              | `font-sans`   | default; `text-base leading-[26px]`                                    |
 | Accent word      | Instrument Serif   | `font-serif`  | via `<Accent>`: italic, `text-accent`                                  |
-| Labels and code  | JetBrains Mono     | `font-mono`   | `text-[11px] font-medium uppercase tracking-[0.15em]` to `[0.3em]`     |
+| Labels and code  | JetBrains Mono     | `font-mono`   | `font-mono text-label uppercase tracking-[0.15em]` to `[0.3em]`        |
 
-Scale in use:
+### Type scale
 
-| Element              | Mobile        | `md` and up                         |
-| -------------------- | ------------- | ----------------------------------- |
-| Hero `h1`            | 46 / 46       | 72 (`md`), 84 (`lg`), leading 0.98  |
-| Section title `h2`   | 38 / 42       | 54 / 56                             |
-| Tagline              | 32 / 38       | 50 / 54                             |
-| Card title `h3`      | 24 / 30       | same (project 26 / 32, post 28 / 34)|
-| Lead paragraph       | 18 / 30       | same                                |
-| Body                 | 16 / 26       | same                                |
-| Card paragraph       | 15 / 24       | same                                |
-| Kicker / meta        | 11 / 16 mono  | same                                |
-| Pill                 | 10.5 / 16 mono| same                                |
+Every font size comes from one class defined in `@theme` in `src/app/globals.css`. Each class sets size,
+line height, tracking and weight together. Headings are fluid (`clamp()`), so they grow smoothly from phone
+to desktop and tablets get an in-between size without breakpoints.
+
+**Never write `text-[NNpx]`, `leading-[..]` or `tracking-[-0.03em]` for a size.** Use a class below. To change
+a size across the site, change its value in `globals.css`. The only remaining raw size is the 9px subtitle in `Logo`.
+
+| Class              | Size (390px → 1280px) | Line height | Use for                                              |
+| ------------------ | --------------------- | ----------- | ---------------------------------------------------- |
+| `text-display`     | 40 → 64px             | 1.02        | Hero headline only                                   |
+| `text-title`       | 30 → 44px             | 1.1         | `SectionTitle`, page and article `h1`, Contact, mobile menu |
+| `text-subtitle`    | 24 → 36px             | 1.2         | Tagline, article `h2`                                |
+| `text-card-title`  | 20 → 24px             | 1.25        | Card and row titles (`h3`), marquee words, article `h3` |
+| `text-lead`        | 17 → 18px             | 1.65        | Intro paragraphs, article body, PR titles            |
+| `text-base`        | 16px                  | 26px        | Body (default)                                       |
+| `text-small`       | 15px                  | 24px        | Text inside cards                                    |
+| `text-caption`     | 13px                  | 20px        | Buttons, chips, footer, code card                    |
+| `text-label`       | 11px, weight 500      | 16px        | Mono uppercase labels; add `tracking-*` per use      |
+| `text-micro`       | 10px, weight 500      | 14px        | Phone-only labels: hero badge, social chips (`text-micro md:text-label`) |
+
+Heading classes include weight 600 and tracking, so pair them only with `font-head`.
+
+Phones (below `md`, 768px) get smaller values from one `@media` block in `globals.css` that overrides the
+variables: `text-display` 34px, `text-card-title` 18px, `text-lead` 14px, `text-small` 14px, so every paragraph on a phone is 14px
+and all sections match. Article body (`.prose-article`) never goes below 16px. Change phone sizes there, not in components.
+Buttons (`size="md"`) are also smaller below `md`: `px-5 py-3 text-caption`.
 
 Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty` (set globally). Each heading has at
 most one `<Accent>` phrase, placed at the end where possible.
@@ -84,8 +99,10 @@ most one `<Accent>` phrase, placed at the end where possible.
   buttons, pills, chips of the nav `rounded-full`; floating chip `rounded-2xl`.
 - Borders are 1px `border-line`. Depth comes from the `bg` → `card` tone shift, not heavy shadows.
 - Page gutter and max width: `<Container>` (`max-w-[1200px] px-6`; `size="narrow"` = 760px for reading).
-- Section rhythm: home content sections `py-24` (96px each side, 192px between two sections). Section header to content: `mb-14`. Card grids: `gap-4`. Card padding: `p-7`–`p-10`.
-- First section of a page: `pt-36`/`pt-40` to clear the fixed header.
+- Section rhythm: home content sections use the `section-y` class (vertical padding 48px phone, 80px from `md`,
+  96px from `lg`). On a phone every pair of content sections is 96px apart; the hero, marquee, tagline,
+  contact and footer are tuned to the same rhythm (48px for bands and the footer). Section header to content: `mb-10 md:mb-12`. Card grids: `gap-4`. Card padding: `p-6`–`p-10`.
+- First section of a page: `pt-32 md:pt-40` (hero `pt-32 md:pt-36`) to clear the fixed header.
 
 Breakpoints:
 

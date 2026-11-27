@@ -24,6 +24,7 @@ src/
     page.tsx                /            → HomePage
     blog/page.tsx           /blog        → BlogIndexPage
     blog/[slug]/page.tsx    /blog/<slug> → ArticlePage (local posts only)
+    experience/page.tsx     /experience  → ExperiencePage
     not-found.tsx           404
     icon.svg                Favicon
   components/               Shared, reusable across modules
@@ -33,8 +34,8 @@ src/
   modules/                  One folder per feature or page
     home/                   HomePage.tsx, components/ (Hero, sections, cards), index.ts
     blog/                   BlogIndexPage.tsx, ArticlePage.tsx, components/, index.ts
+    experience/             ExperiencePage.tsx, index.ts (reuses CompanyBlock from @/modules/home)
   content/                  Typed text and data
-  lib/                      cn(), fonts, icon paths
   lib/                      cn(), fonts, icon paths
 public/                     Static files (portrait)
 docs/                       These documents

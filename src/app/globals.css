@@ -112,6 +112,38 @@
 @theme {
   --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
 
+  /* Type scale. One class sets size, line height, tracking and weight, and the size grows
+     smoothly from phone (390px) to desktop (1280px). Use these instead of text-[NNpx].
+     Values in the comments are phone → desktop. */
+  --text-display: clamp(2.5rem, 1.6rem + 3.8vw, 4rem); /* 40 → 64px, hero headline */
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 600;
+  --text-title: clamp(1.875rem, 1.45rem + 1.8vw, 2.75rem); /* 30 → 44px, section and page titles */
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-title--font-weight: 600;
+  --text-subtitle: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem); /* 24 → 36px, tagline, article h2 */
+  --text-subtitle--line-height: 1.2;
+  --text-subtitle--letter-spacing: -0.03em;
+  --text-subtitle--font-weight: 600;
+  --text-card-title: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem); /* 20 → 24px, card and row titles */
+  --text-card-title--line-height: 1.25;
+  --text-card-title--letter-spacing: -0.03em;
+  --text-card-title--font-weight: 600;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem); /* 17 → 18px, intro paragraphs */
+  --text-lead--line-height: 1.65;
+  --text-small: 0.9375rem; /* 15px, text inside cards */
+  --text-small--line-height: 1.5rem;
+  --text-caption: 0.8125rem; /* 13px, buttons, chips, footer, code */
+  --text-caption--line-height: 1.25rem;
+  --text-micro: 0.625rem; /* 10px, smallest mono labels on phones */
+  --text-micro--line-height: 0.875rem;
+  --text-micro--font-weight: 500;
+  --text-label: 0.6875rem; /* 11px, mono uppercase labels; add tracking per use */
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 500;
+
   --animate-marquee: marquee 38s linear infinite;
   --animate-marquee-reverse: marquee-reverse 38s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
@@ -225,7 +257,36 @@
   }
 }
 
+/* Phone sizes (below md, 768px). The scale classes read these variables, so every component
+   follows. Tablet and desktop keep the values from @theme. */
+@media (max-width: 47.98rem) {
+  :root {
+    --text-display: 2.125rem; /* 34px */
+    --text-card-title: 1.125rem; /* 18px */
+    --text-lead: 0.875rem; /* 14px, same as card text so every section matches */
+    --text-lead--line-height: 1.375rem;
+    --text-small: 0.875rem; /* 14px */
+    --text-small--line-height: 1.375rem;
+  }
+}
+
 @layer components {
+  /* Vertical rhythm of a home content section: 48px phone, 80px tablet, 96px desktop.
+     Two sections meet with twice that: 96px on a phone. */
+  .section-y {
+    padding-block: 3rem;
+  }
+  @media (min-width: 48rem) {
+    .section-y {
+      padding-block: 5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .section-y {
+      padding-block: 6rem;
+    }
+  }
+
   /* Hero headline: each line slides up from behind a mask. */
   .line-mask {
     display: block;
@@ -340,28 +401,29 @@
   }
 
   /* Long-form article typography for blog posts. */
+  /* Article body never drops below 16px, even where the phone lead size is smaller. */
   .prose-article {
-    font-size: 18px;
-    line-height: 30px;
+    font-size: max(1rem, var(--text-lead));
+    line-height: 1.65;
     color: var(--body);
   }
   .prose-article > * + * {
     margin-top: 24px;
   }
   .prose-article h2 {
-    margin-top: 56px;
+    margin-top: 48px;
     font-family: var(--font-head);
-    font-size: 30px;
-    line-height: 36px;
+    font-size: var(--text-subtitle);
+    line-height: var(--text-subtitle--line-height);
     font-weight: 600;
     letter-spacing: -0.03em;
     color: var(--text);
   }
   .prose-article h3 {
-    margin-top: 40px;
+    margin-top: 36px;
     font-family: var(--font-head);
-    font-size: 22px;
-    line-height: 28px;
+    font-size: var(--text-card-title);
+    line-height: var(--text-card-title--line-height);
     font-weight: 600;
     letter-spacing: -0.02em;
     color: var(--text);

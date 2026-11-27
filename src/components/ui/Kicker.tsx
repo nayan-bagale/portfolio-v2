@@ -6,7 +6,7 @@ export function Kicker({ children, className }: { children: ReactNode; className
   return (
     <p
       className={cn(
-        "mb-6 flex items-center gap-2.5 font-mono text-[11px] leading-4 font-medium tracking-[0.3em] text-muted uppercase",
+        "mb-6 flex items-center gap-2.5 font-mono text-label tracking-[0.3em] text-muted uppercase",
         className,
       )}
     >

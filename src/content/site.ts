@@ -36,7 +36,10 @@ export const nav: NavItem[] = [
 
 /** The /book page, where the hero "Book a call" button leads. Cal.com link: cal.com/<username>/<eventSlug>. */
 export const booking = {
+  /** The on-site booking page. Kept working, but the buttons use `callUrl` for now. */
   href: "/book",
+  /** Public Cal.com page the "Book a call" buttons open in a new tab. */
+  callUrl: "https://cal.com/nayan-bagale-1cuj1h/15min",
   username: "nayan-bagale-1cuj1h",
   eventSlug: "testing",
   /** Without it the booker calls this site's own /atoms/... routes and gets 404. */
@@ -48,5 +51,8 @@ export const booking = {
   intro: "Choose a slot below and the invite lands in your calendar.",
 };
 
-/** Where the header and contact section "Book a call" buttons point. */
-export const contactHref = booking.href;
+/**
+ * Where the hero and contact section "Book a call" buttons point. External, so `Button` opens it in a
+ * new tab. Switch back to `booking.href` to use the on-site /book page again.
+ */
+export const contactHref = booking.callUrl;

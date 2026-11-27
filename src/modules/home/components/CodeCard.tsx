@@ -53,9 +53,9 @@ export function CodeCard({ filename, name, entries }: Props) {
         <i className="size-2.5 rounded-full bg-line-strong" />
         <i className="size-2.5 rounded-full bg-line-strong" />
         <i className="size-2.5 rounded-full bg-line-strong" />
-        <span className="ml-auto font-mono text-[11px] leading-4 font-medium text-muted">{filename}</span>
+        <span className="ml-auto font-mono text-label text-muted">{filename}</span>
       </div>
-      <pre className="m-0 p-6 font-mono text-[13px] leading-6 font-medium whitespace-pre-wrap text-body">
+      <pre className="m-0 p-5 font-mono md:p-6 text-caption leading-6 font-medium whitespace-pre-wrap text-body">
         <span className="text-accent">const</span> {name} = {"{\n"}
         {entries.map((entry) => (
           <Fragment key={entry.key}>

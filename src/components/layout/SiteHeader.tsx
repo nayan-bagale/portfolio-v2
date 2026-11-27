@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Button, Logo, PulseDot } from "@/components/ui";
+import { Logo } from "@/components/ui";
 import { ThemeToggle } from "./ThemeToggle";
-import { contactHref, nav, site } from "@/content/site";
+import { nav } from "@/content/site";
 import { cn } from "@/lib/cn";
 
 const sectionId = (href: string) => href.split("#")[1] ?? "";
@@ -16,6 +16,10 @@ const READ_LINE = 0.35;
 const GLIDE_PX = 360;
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+/** Nav section to highlight on pages other than the home page. */
+const pageSection = (pathname: string) =>
+  pathname.startsWith("/blog") ? "writing" : pathname.startsWith("/experience") ? "work" : null;
 
 /** Fixed top bar: logo, section links, status, contact button, theme toggle and mobile menu. */
 export function SiteHeader() {
@@ -38,7 +42,7 @@ export function SiteHeader() {
     };
   }, []);
 
-  const shownId = pathname === "/" ? activeId : pathname.startsWith("/blog") ? "writing" : null;
+  const shownId = pathname === "/" ? activeId : pageSection(pathname);
 
   // One underline under the nav. On the home page its position is tied to the scroll (owner-approved
   // exception to the "no scroll listeners for animation" rule): it sits under the current section's
@@ -65,7 +69,8 @@ export function SiteHeader() {
     const update = () => {
       frame = 0;
       if (pathname !== "/") {
-        const link = pathname.startsWith("/blog") ? box("writing") : null;
+        const section = pageSection(pathname);
+        const link = section ? box(section) : null;
         if (link) draw(link.x, link.width);
         else hide();
         return;
@@ -163,15 +168,6 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="ml-auto flex items-center gap-3">
-            <span className="hidden items-center gap-2 font-mono text-[11px] font-medium text-muted min-[961px]:flex">
-              <PulseDot />
-              {site.availability}
-            </span>
-            <span className="hidden md:block">
-              <Button href={contactHref} size="sm">
-                {site.headerCta}
-              </Button>
-            </span>
             <ThemeToggle />
             <button
               type="button"
@@ -214,7 +210,7 @@ export function SiteHeader() {
             tabIndex={open ? 0 : -1}
             style={{ transitionDelay: open ? `${index * 70}ms` : "0ms" }}
             className={cn(
-              "font-head text-[44px] leading-[52px] font-semibold tracking-[-0.03em] transition-[opacity,translate] duration-[600ms] ease-expo",
+              "font-head text-title transition-[opacity,translate] duration-[600ms] ease-expo",
               open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
             )}
           >
