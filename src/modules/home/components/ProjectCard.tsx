@@ -12,11 +12,17 @@ function PreviewFrame({ preview, name, featured }: { preview: NonNullable<Projec
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl border",
+        // On phones the preview sits above the text.
+        "relative overflow-hidden rounded-2xl border max-md:order-first max-md:rounded-xl",
         featured ? "border-bg/15 bg-bg/5" : "border-line bg-bg",
       )}
     >
-      <div className={cn("flex items-center gap-1.5 border-b px-4 py-3", featured ? "border-bg/15" : "border-line")}>
+      <div
+        className={cn(
+          "flex items-center gap-1.5 border-b px-3 py-2 md:px-4 md:py-3",
+          featured ? "border-bg/15" : "border-line",
+        )}
+      >
         {[0, 1, 2].map((dot) => (
           <i key={dot} className={cn("size-2 rounded-full", featured ? "bg-bg/25" : "bg-line-strong")} aria-hidden />
         ))}
@@ -43,7 +49,7 @@ function PreviewFrame({ preview, name, featured }: { preview: NonNullable<Projec
               featured ? "border-bg/20 text-bg/50" : "border-line-strong text-muted",
             )}
           >
-            <span className="font-mono text-label tracking-[0.15em] uppercase">{preview.placeholder}</span>
+            <span className="font-mono text-micro tracking-[0.15em] uppercase md:text-label">{preview.placeholder}</span>
           </div>
         )}
       </div>
@@ -63,12 +69,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   return (
     <Spotlight
       className={cn(
-        "group grid h-full gap-6 rounded-3xl border p-7 transition duration-500 ease-expo hover:-translate-y-1.5",
+        "group grid h-full gap-5 rounded-3xl border p-5 transition md:gap-6 md:p-7 duration-500 ease-expo hover:-translate-y-1.5",
         project.preview && "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:items-center lg:gap-10",
         featured ? "border-ink bg-ink text-bg" : "border-line bg-card hover:border-line-strong",
       )}
     >
-      <div className="relative flex h-full flex-col gap-3">
+      <div className="relative flex h-full flex-col gap-2.5 md:gap-3">
         <div
           className={cn(
             "flex items-center justify-between font-mono text-label tracking-[0.15em] uppercase",
@@ -94,8 +100,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             </span>
           )}
         </div>
-        <h3 className="mt-5 font-head text-card-title">{project.name}</h3>
-        <p className={cn("text-small", featured ? "text-bg/75" : "text-body")}>{project.description}</p>
+        <h3 className="mt-2 font-head text-card-title md:mt-5">{project.name}</h3>
+        <p className={cn("text-caption md:text-small", featured ? "text-bg/75" : "text-body")}>
+          {project.description}
+        </p>
         {(project.live || project.code) && (
           <div className="flex gap-4">
             {project.live && (
