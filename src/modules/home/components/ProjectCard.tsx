@@ -3,11 +3,12 @@ import { Spotlight } from "@/components/motion";
 import type { Project } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { PillList } from "@/components/ui";
+import { PreviewVideo } from "./PreviewVideo";
 
 const linkClass =
   "border-b border-transparent font-mono text-label tracking-[0.12em] text-accent uppercase transition-colors duration-300 hover:border-accent";
 
-/** Browser-style frame around the project's GIF, or a placeholder until the file exists. */
+/** Browser-style frame around the project's video or GIF, or a placeholder until the file exists. */
 function PreviewFrame({ preview, name, featured }: { preview: NonNullable<Project["preview"]>; name: string; featured: boolean }) {
   return (
     <div
@@ -31,7 +32,9 @@ function PreviewFrame({ preview, name, featured }: { preview: NonNullable<Projec
         </span>
       </div>
       <div className="relative aspect-[16/10]">
-        {preview.src ? (
+        {preview.video ? (
+          <PreviewVideo video={preview.video} label={preview.alt} />
+        ) : preview.src ? (
           <Image
             src={preview.src}
             alt={preview.alt}
@@ -57,7 +60,7 @@ function PreviewFrame({ preview, name, featured }: { preview: NonNullable<Projec
   );
 }
 
-/** One side project. `featured` uses the dark, inverted card; a `preview` adds a GIF frame beside the text. */
+/** One side project. `featured` uses the dark, inverted card; a `preview` adds a video or GIF frame beside the text. */
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const featured = Boolean(project.featured);
   const primaryUrl = project.live ?? project.code;

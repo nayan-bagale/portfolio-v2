@@ -47,6 +47,25 @@ Keep each line short enough to fit the hero column at 84px (about 16 characters)
 
 The grid is two columns; keep an even number of projects.
 
+### Preview video
+
+A project with `preview` gets a browser frame (16:10) beside its text and spans both columns. For a screen
+recording, use a short silent loop instead of a GIF (a GIF is 5 to 10 times larger):
+
+```ts
+preview: {
+  video: { webm: "/skydock.webm", mp4: "/skydock.mp4", poster: "/skydock-poster.jpg" }, // mp4 optional
+  alt: "Screen recording of …",
+  placeholder: "Preview coming soon",
+},
+```
+
+- Files go in `public/`. About 10 seconds, 1280px wide, 30 fps, no audio, 1 to 2 MB.
+- `webm` is VP9. `mp4` (H.264, `-movflags +faststart`) is only needed for iPhones older than iOS 17.4.
+- Make the poster from the video's first frame so both have the same size:
+  `ffmpeg -i clip.webm -frames:v 1 -update 1 -q:v 3 clip-poster.jpg`.
+- The clip loads only when the frame nears the screen, pauses off screen, and never plays with reduced motion.
+
 ## Blog
 
 Routes: `/blog` (all posts) and `/blog/<slug>` (posts written in this project).

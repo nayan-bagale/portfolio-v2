@@ -38,6 +38,12 @@ export type SkillGroup = {
   featured?: boolean;
 };
 
+/**
+ * A short, silent, looping clip. `webm` is the main file; `mp4` (H.264) is an optional fallback for older
+ * iPhones. `poster` is shown until the clip plays, and instead of it for reduced motion. Same size as the video.
+ */
+export type PreviewVideoSource = { webm: string; mp4?: string; poster: string };
+
 export type Project = {
   name: string;
   category: string;
@@ -48,10 +54,10 @@ export type Project = {
   /** Uses the dark, inverted card. */
   featured?: boolean;
   /**
-   * GIF or image shown in a browser frame; the card then spans two columns.
-   * `src` is a path in /public, such as "/projects/skydock.gif". Without `src` a placeholder is shown.
+   * Video, GIF or image shown in a browser frame; the card then spans two columns.
+   * `video` wins over `src`. Paths are in /public, such as "/skydock.webm". With neither, a placeholder is shown.
    */
-  preview?: { src?: string; alt: string; placeholder: string };
+  preview?: { video?: PreviewVideoSource; src?: string; alt: string; placeholder: string };
   /** Keeps the project in content but leaves it off the site. */
   hidden?: boolean;
 };

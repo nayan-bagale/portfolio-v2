@@ -10,8 +10,9 @@ export const projects: Project[] = [
     live: "https://skydock.nayanbagale.me/",
     code: "https://github.com/nayan-bagale/SkyDock",
     featured: true,
-    // PLACEHOLDER: add the recording as public/projects/skydock.gif and set src: "/projects/skydock.gif".
     preview: {
+      // To support older iPhones, add an H.264 copy as public/skydock.mp4 and set mp4: "/skydock.mp4".
+      video: { webm: "/skydock.webm", poster: "/skydock-poster.jpg" },
       alt: "Screen recording of Skydock running in the browser",
       placeholder: "GIF preview coming soon",
     },

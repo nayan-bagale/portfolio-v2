@@ -6,6 +6,7 @@ export { Hero } from "./Hero";
 export { Marquee } from "./Marquee";
 export { MarqueeBand } from "./MarqueeBand";
 export { OpenSourceSection } from "./OpenSourceSection";
+export { PreviewVideo } from "./PreviewVideo";
 export { ProjectCard } from "./ProjectCard";
 export { ProjectsSection } from "./ProjectsSection";
 export { RoleCard } from "./RoleCard";
