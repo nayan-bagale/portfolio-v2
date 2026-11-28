@@ -13,7 +13,7 @@ Warm, editorial, engineering-flavoured. Parchment and ink with one rust accent. 
 | `--line-strong`   | `line-strong`   | `#D6D3D1`   | `#44403C`   | Hover borders, ghost button border             |
 | `--text`          | `ink`           | `#1C1917`   | `#F5F2EB`   | Headings, primary text                         |
 | `--body`          | `body`          | `#44403C`   | `#D6D3D1`   | Paragraphs, list text                          |
-| `--muted`         | `muted`         | `#78716C`   | `#A8A29E`   | Labels, meta, captions                         |
+| `--muted`         | `muted`         | `#6F6863`   | `#A8A29E`   | Labels, meta, captions. Keep at least 4.5:1 on `--bg` and `--card` |
 | `--accent`        | `accent`        | `#C2410C`   | `#FD6B36`   | Rust highlight: links, kicker dot, primary CTA |
 | `--on-accent`     | `on-accent`     | `#FFF7ED`   | `#1C1917`   | Text on an accent surface                      |
 | `--accent-soft`   | `accent-soft`   | accent 12%  | accent 14%  | Glows (hero, card spotlight)                   |
@@ -130,6 +130,10 @@ Keep card grids at 2 columns until there is room for cards at least ~270px wide.
 - Tailwind v4 note: `translate`, `rotate` and `scale` are separate CSS properties. Use `transition`
   (covers them) or list them (`transition-[opacity,translate]`); `transition-transform` alone also works
   for these but not for colour.
+- Keyframe animations (`@keyframes`, especially infinite or scroll-driven ones) change only `transform`
+  and `opacity`, so they run on the compositor. Never animate `box-shadow`, `background-color`, `width`,
+  `top` or `margin`. To fade in a colour, put it on a pseudo-element and animate its `opacity`
+  (see `PulseDot`'s ring and `.oss-dot::before`). Short hover `transition-colors` are fine.
 
 | Effect                         | How                                                                   |
 | ------------------------------ | --------------------------------------------------------------------- |
@@ -142,7 +146,7 @@ Keep card grids at 2 columns until there is room for cards at least ~270px wide.
 | Arrow badge hover              | `group-hover:rotate-45` + accent fill                                 |
 | Marquee                        | `<Marquee>`; `animate-marquee` / `animate-marquee-reverse`            |
 | Floating chip                  | `animate-float`                                                       |
-| Status dot                     | `<PulseDot>` (`animate-pulse-dot`)                                    |
+| Status dot                     | `<PulseDot>` (`animate-pulse-dot`, ring on `::after` with `animate-pulse-ring`) |
 | Timeline line fills on scroll  | `.oss-track` > `.oss-fill` + `.oss-dot` with `--r` (see `OpenSourceSection`) |
 
 `prefers-reduced-motion` is handled globally in `globals.css`: animations are cut to an instant and

@@ -9,7 +9,7 @@
   --line: #e7e5e4;
   --line-strong: #d6d3d1;
   --text: #1c1917;
-  --muted: #78716c;
+  --muted: #6f6863; /* 5.1:1 on --bg, 4.9:1 on --card (WCAG AA) */
   --body: #44403c;
   --accent: #c2410c;
   --on-accent: #fff7ed;
@@ -157,6 +157,7 @@
   --animate-marquee-reverse: marquee-reverse 38s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-pulse-dot: pulse-dot 2s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2s ease-in-out infinite;
   --animate-blink: blink 1s steps(1) infinite;
 
   @keyframes marquee {
@@ -181,15 +182,26 @@
       transform: translateY(-12px);
     }
   }
+  /* The dot dims while its ring (a ::after in PulseDot) grows from the dot to 6px around it and fades.
+     Only opacity and transform change, so the browser runs both on the compositor. */
   @keyframes pulse-dot {
     0%,
     100% {
       opacity: 1;
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--moss) 50%, transparent);
     }
     50% {
       opacity: 0.7;
-      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+  @keyframes pulse-ring {
+    0%,
+    100% {
+      opacity: 0.5;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0;
+      transform: scale(2.5);
     }
   }
   @keyframes blink {
@@ -273,14 +285,13 @@
     transform: scaleY(1);
   }
 }
+/* Fades out the empty-dot layer (.oss-dot::before) so the filled dot under it shows. Opacity only. */
 @keyframes oss-dot {
   from {
-    background-color: var(--card);
-    border-color: var(--line-strong);
+    opacity: 1;
   }
   to {
-    background-color: var(--accent);
-    border-color: var(--accent);
+    opacity: 0;
   }
 }
 
@@ -379,7 +390,15 @@
       animation-timeline: --oss;
       animation-range: cover 8% cover 62%;
     }
-    .oss-dot {
+    /* The dot itself is always filled. An empty-looking layer covers it (border included) and fades
+       out when the line reaches it. Without support or with reduced motion the layer is not drawn. */
+    .oss-dot::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border: 3px solid var(--line-strong);
+      border-radius: inherit;
+      background: var(--card);
       animation: oss-dot linear both;
       animation-timeline: --oss;
       animation-range: cover calc(5% + 54% * var(--r, 0)) cover calc(8% + 54% * var(--r, 0));
@@ -539,8 +558,10 @@
   [data-js] .reveal {
     transform: none;
   }
-  .oss-fill,
-  .oss-dot {
+  .oss-fill {
     animation: none !important;
+  }
+  .oss-dot::before {
+    display: none;
   }
 }

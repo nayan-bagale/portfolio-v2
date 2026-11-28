@@ -26,7 +26,11 @@ src/
     blog/[slug]/page.tsx    /blog/<slug> → ArticlePage (local posts only)
     experience/page.tsx     /experience  → ExperiencePage
     not-found.tsx           404
-    icon.svg                Favicon
+    icon.svg                Favicon source (see docs/icons.md)
+    favicon.ico             /favicon.ico, made from icon.svg
+    apple-icon.png          iOS home screen icon, made from icon.svg
+    opengraph-image.tsx     Share image (twitter-image.tsx re-exports it)
+    robots.ts, sitemap.ts   /robots.txt and /sitemap.xml
   components/               Shared, reusable across modules
     ui/                     Small building blocks (Button, Pill, Icon, Container ...)
     layout/                 Site chrome and shared sections (header, footer, ContactSection)

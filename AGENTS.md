@@ -51,6 +51,7 @@ The only allowed exception is `themeColor` in `src/app/layout.tsx`, which cannot
 | Which component exists, and its props  | `docs/components.md`          |
 | Editing text, adding projects or posts | `docs/content-and-blog.md`    |
 | Step-by-step recipes for any UI change | `SKILLS.md`                   |
+| Changing the favicon, icons or logo    | `docs/icons.md`               |
 
 ## Rules that are easy to get wrong
 
