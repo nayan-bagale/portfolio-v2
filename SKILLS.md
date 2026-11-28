@@ -23,7 +23,7 @@ Follow these recipes so new work matches the existing system. Background referen
 - Inverted block (dark in light mode, light in dark mode): `bg-ink text-bg`, secondary text `text-bg/70`,
   borders `border-bg/25`, buttons with `tone="inverse"`, pills with `tone="inverse"`.
 - Type: only the scale classes from `docs/design-system.md` (`text-display`, `text-title`, `text-subtitle`,
-  `text-card-title`, `text-lead`, `text-small`, `text-caption`, `text-label`). Never `text-[NNpx]`.
+  `text-card-title`, `text-lead`, `text-reading`, `text-small`, `text-note`, `text-caption`, `text-label`). Never `text-[NNpx]`.
   Headings are `font-head text-title` (or another heading class); body is the default; labels and tags
   `font-mono text-label uppercase` with wide tracking; the accent word in a heading is `<Accent>`.
 - Shape: cards `rounded-3xl border`, buttons and pills `rounded-full`.

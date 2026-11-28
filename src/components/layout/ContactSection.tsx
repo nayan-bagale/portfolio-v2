@@ -9,7 +9,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="px-4 pt-12 md:px-6 md:pt-0">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[32px] bg-ink px-6 py-16 text-center md:py-20 lg:py-24 text-bg min-[900px]:px-16 min-[900px]:text-left">
+        <div className="relative overflow-hidden rounded-3xl bg-ink px-4 py-12 text-center text-bg md:px-6 md:py-20 lg:mx-auto lg:max-w-288 lg:px-16 lg:py-16 lg:text-left">
           <div
             className="pointer-events-none absolute -inset-[40%]"
             style={{
@@ -18,25 +18,25 @@ export function ContactSection() {
             }}
             aria-hidden
           />
-          <div className="relative mx-auto grid max-w-[1040px] justify-items-center gap-8 min-[900px]:grid-cols-[minmax(0,360px)_1fr] min-[900px]:items-center min-[900px]:justify-items-start min-[900px]:gap-[72px]">
+          <div className="relative mx-auto grid justify-items-center gap-6 md:gap-8 lg:max-w-230 lg:grid-cols-[minmax(0,320px)_1fr] lg:items-center lg:justify-items-start lg:gap-14">
             <Image
               src={contact.photo.src}
               alt={contact.photo.alt}
               width={800}
               height={1000}
-              sizes="(min-width: 900px) 360px, 200px"
-              className="size-[200px] rounded-full border-[3px] border-accent object-cover object-[50%_20%] shadow-[0_0_0_10px_color-mix(in_srgb,var(--accent)_18%,transparent)] min-[900px]:aspect-[4/5] min-[900px]:h-auto min-[900px]:w-full min-[900px]:rounded-[28px] min-[900px]:object-top"
+              sizes="(min-width: 1024px) 320px, (min-width: 768px) 200px, 144px"
+              className="size-50 rounded-full border-[3px] border-accent object-cover object-[50%_20%] shadow-[0_0_0_10px_color-mix(in_srgb,var(--accent)_18%,transparent)] max-md:size-36 lg:aspect-[4/5] lg:h-auto lg:w-full lg:rounded-2xl lg:object-top"
             />
             <div>
-              <Kicker className="justify-center text-bg/60 min-[900px]:justify-start">{contact.kicker}</Kicker>
+              <Kicker className="justify-center text-bg/60 lg:justify-start">{contact.kicker}</Kicker>
               <h2 className="font-head text-title">
                 {contact.title.before}
                 <Accent>{contact.title.accent}</Accent>
               </h2>
-              <p className="mx-auto mt-6 max-w-[560px] text-lead text-bg/70 min-[900px]:mx-0">
+              <p className="mx-auto mt-4 max-w-intro md:mt-6 text-lead text-bg/70 lg:mx-0">
                 {contact.text}
               </p>
-              <div className="mt-9 flex flex-wrap justify-center gap-3 min-[900px]:justify-start">
+              <div className="mt-7 flex flex-wrap justify-center gap-2.5 md:mt-9 md:gap-3 lg:justify-start">
                 <Button href={contactHref} tone="inverse">
                   {contact.primaryCta}
                 </Button>

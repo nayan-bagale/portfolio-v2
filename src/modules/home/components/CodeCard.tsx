@@ -49,7 +49,7 @@ function renderValue(entry: CodeEntry): ReactNode {
 export function CodeCard({ filename, name, entries }: Props) {
   return (
     <div className="relative overflow-hidden rounded-3xl border border-line bg-card shadow-[0_30px_60px_-30px_rgb(28_25_23/0.25)]">
-      <div className="flex items-center gap-1.5 border-b border-line px-[18px] py-3.5">
+      <div className="flex items-center gap-1.5 border-b border-line px-4.5 py-3.5">
         <i className="size-2.5 rounded-full bg-line-strong" />
         <i className="size-2.5 rounded-full bg-line-strong" />
         <i className="size-2.5 rounded-full bg-line-strong" />

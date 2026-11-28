@@ -12,7 +12,7 @@ export function SectionTitle({ children, as: Tag = "h2", className }: Props) {
   return (
     <Tag
       className={cn(
-        "max-w-[720px] font-head text-title",
+        "max-w-180 font-head text-title",
         className,
       )}
     >

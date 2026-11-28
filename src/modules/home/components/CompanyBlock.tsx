@@ -64,7 +64,7 @@ export function CompanyBlock({ group, presentLabel, detailed = false }: Props) {
   return (
     <article className="border-t border-line py-6 md:py-10">
       <div className="flex items-start gap-3 md:gap-4">
-        <div className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-card md:size-14 md:rounded-[14px]">
+        <div className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-card md:size-14">
           {group.logo ? (
             <Image src={group.logo} alt={`${group.company} logo`} width={56} height={56} className="size-full object-cover" />
           ) : (

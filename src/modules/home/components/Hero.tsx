@@ -34,7 +34,7 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="fade-up mt-5 max-w-[560px] text-lead text-body md:mt-6" style={delay(550)}>
+          <p className="fade-up mt-5 max-w-intro text-lead text-body md:mt-6" style={delay(550)}>
             {hero.intro}
           </p>
           <div className="fade-up mt-7 flex flex-wrap gap-2.5 md:mt-9 md:gap-3" style={delay(700)}>

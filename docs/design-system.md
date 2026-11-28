@@ -78,7 +78,9 @@ a size across the site, change its value in `globals.css`. The only remaining ra
 | `text-card-title`  | 20 → 24px             | 1.25        | Card and row titles (`h3`), marquee words, article `h3` |
 | `text-lead`        | 17 → 18px             | 1.65        | Intro paragraphs, article body, PR titles            |
 | `text-base`        | 16px                  | 26px        | Body (default)                                       |
+| `text-reading`     | 14px phone, 16px from `md` | 22 / 26px | Longer card copy: role summary and bullets, post summary |
 | `text-small`       | 15px                  | 24px        | Text inside cards                                    |
+| `text-note`        | 14px                  | 22px        | Section header aside, footer text                    |
 | `text-caption`     | 13px                  | 20px        | Buttons, chips, footer, code card                    |
 | `text-label`       | 11px, weight 500      | 16px        | Mono uppercase labels; add `tracking-*` per use      |
 | `text-micro`       | 10px, weight 500      | 14px        | Phone-only labels: hero badge, social chips (`text-micro md:text-label`) |
@@ -86,7 +88,7 @@ a size across the site, change its value in `globals.css`. The only remaining ra
 Heading classes include weight 600 and tracking, so pair them only with `font-head`.
 
 Phones (below `md`, 768px) get smaller values from one `@media` block in `globals.css` that overrides the
-variables: `text-display` 34px, `text-card-title` 18px, `text-lead` 14px, `text-small` 14px, so every paragraph on a phone is 14px
+variables: `text-display` 34px, `text-card-title` 18px, `text-lead` 14px, `text-small` 14px, `text-reading` 14px, so every paragraph on a phone is 14px
 and all sections match. Article body (`.prose-article`) never goes below 16px. Change phone sizes there, not in components.
 Buttons (`size="md"`) are also smaller below `md`: `px-5 py-3 text-caption`.
 
@@ -95,23 +97,24 @@ most one `<Accent>` phrase, placed at the end where possible.
 
 ## Shape, spacing, layout
 
-- Radius: cards `rounded-3xl` (24px); contact block `rounded-[32px]`; icon tile `rounded-[14px]`;
-  buttons, pills, chips of the nav `rounded-full`; floating chip `rounded-2xl`.
+- Radius: cards and the contact block `rounded-3xl` (24px); inner frames and the contact photo `rounded-2xl`;
+  icon and logo tiles `rounded-xl`; buttons, pills, chips of the nav `rounded-full`; floating chip `rounded-2xl`.
 - Borders are 1px `border-line`. Depth comes from the `bg` → `card` tone shift, not heavy shadows.
-- Page gutter and max width: `<Container>` (`max-w-[1200px] px-6`; `size="narrow"` = 760px for reading).
+- Page gutter and max width: `<Container>` (`max-w-page px-6`; `size="narrow"` uses `max-w-narrow` for reading).
+- Width tokens (`--container-*` in `@theme`): `max-w-page` 1200px, `max-w-narrow` 760px, `max-w-intro` 560px for
+  intro paragraphs under a title. Other spacing and sizes use the 4px scale (`px-4.5`, `size-50`, `max-w-180`),
+  not `[NNpx]` values.
 - Section rhythm: home content sections use the `section-y` class (vertical padding 48px phone, 80px from `md`,
   96px from `lg`). On a phone every pair of content sections is 96px apart; the hero, marquee, tagline,
-  contact and footer are tuned to the same rhythm (48px for bands and the footer). Section header to content: `mb-10 md:mb-12`. Card grids: `gap-4`. Card padding: `p-6`–`p-10`.
-- First section of a page: `pt-32 md:pt-40` (hero `pt-32 md:pt-36`) to clear the fixed header.
+  contact and footer are tuned to the same rhythm (48px for bands and the footer). Section header to content: `mb-10 md:mb-12`. Card grids: `gap-4`. Card padding: `p-5 md:p-7`.
+- First section of a page: `pt-32 md:pt-40`, bottom `pb-20 md:pb-24` (hero `pt-32 md:pt-36`) to clear the fixed header.
 
 Breakpoints:
 
 | Name           | Width   | What changes                                               |
 | -------------- | ------- | ---------------------------------------------------------- |
 | `md`           | 768px   | Desktop nav appears, grids become 2 columns, larger type   |
-| `min-[900px]`  | 900px   | Contact block becomes two columns                          |
-| `min-[961px]`  | 961px   | "Open to roles" status appears in the header               |
-| `lg`           | 1024px  | Hero becomes two columns                                   |
+| `lg`           | 1024px  | Hero, Experience and the contact block become two columns  |
 | `xl`           | 1280px  | Skills grid becomes 4 columns                              |
 
 Keep card grids at 2 columns until there is room for cards at least ~270px wide.

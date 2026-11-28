@@ -6,9 +6,9 @@ import { site, socials } from "@/content/site";
 /** Footer with social links and the large outlined wordmark. */
 export function SiteFooter() {
   return (
-    <footer className="pt-12 pb-8 md:pt-[72px]">
+    <footer className="pt-12 pb-8 md:pt-18">
       <Container>
-        <div className="flex flex-wrap justify-between gap-6 text-small text-muted md:text-sm md:leading-[22px]">
+        <div className="flex flex-wrap justify-between gap-6 text-note text-muted">
           <span>
             {site.footerNote[0]}
             <br />

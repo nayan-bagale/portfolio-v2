@@ -16,7 +16,7 @@ export function PostRow({ post }: { post: Post }) {
         <h3 className="font-head text-card-title transition-colors duration-300 ease-expo group-hover:text-accent">
           {post.title}
         </h3>
-        <p className="mt-2 max-w-[640px] text-small text-body md:text-base md:leading-[26px]">{post.summary}</p>
+        <p className="mt-2 max-w-160 text-reading text-body">{post.summary}</p>
       </div>
       <span className="font-mono text-label tracking-[0.15em] text-accent uppercase">Read ↗</span>
     </>

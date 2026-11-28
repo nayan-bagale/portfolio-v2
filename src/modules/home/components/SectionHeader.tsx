@@ -23,7 +23,7 @@ export function SectionHeader({ kicker, title, aside }: Props) {
       </div>
       {aside && (
         <Reveal>
-          <p className="max-w-[300px] text-small text-muted md:text-sm md:leading-[22px]">{aside}</p>
+          <p className="max-w-75 text-note text-muted">{aside}</p>
         </Reveal>
       )}
     </div>

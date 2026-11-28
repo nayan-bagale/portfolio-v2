@@ -7,8 +7,8 @@ type Props = ComponentProps<"div"> & {
 };
 
 const sizes = {
-  wide: "max-w-[1200px]",
-  narrow: "max-w-[760px]",
+  wide: "max-w-page",
+  narrow: "max-w-narrow",
 } as const;
 
 /** Centres content and applies the page gutter. */

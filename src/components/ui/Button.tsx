@@ -26,12 +26,12 @@ const styles = {
 
 const sizes = {
   md: "px-5 py-3 text-caption md:px-7 md:py-4 md:text-sm md:leading-5",
-  sm: "px-[18px] py-2.5 text-caption",
+  sm: "px-4.5 py-2.5 text-caption",
 } as const;
 
 const arrows = {
   "up-right": { glyph: "↗", motion: "group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" },
-  down: { glyph: "↓", motion: "group-hover/btn:translate-y-[3px]" },
+  down: { glyph: "↓", motion: "group-hover/btn:translate-y-0.75" },
 } as const;
 
 /** Pill-shaped link button. Internal paths use next/link. */

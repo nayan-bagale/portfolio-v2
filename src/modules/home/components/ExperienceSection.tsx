@@ -30,7 +30,7 @@ export function ExperienceSection() {
               {tagline.text}
             </p>
           </div>
-          <div className="max-w-[760px] border-b border-line lg:max-w-none">
+          <div className="max-w-narrow border-b border-line lg:max-w-none">
             {groups.map((group) => (
               <Reveal key={group.company}>
                 <CompanyBlock group={group} presentLabel={experienceCopy.present} />

@@ -10,7 +10,7 @@ export function TaglineSection() {
         <Kicker>{tagline.kicker}</Kicker>
         <WordReveal
           text={tagline.text}
-          className="max-w-[980px] font-head text-subtitle text-balance"
+          className="max-w-245 font-head text-subtitle text-balance"
         />
       </Container>
     </section>

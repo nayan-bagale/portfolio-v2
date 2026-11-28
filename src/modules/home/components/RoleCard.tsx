@@ -64,7 +64,7 @@ export function RoleCard({ role, presentLabel, detailed = false }: Props) {
   return (
     <li className="group relative pl-7">
       {/* Rail through every dot of this company, same as the open source timeline. */}
-      <span aria-hidden className="absolute top-0 -bottom-4 left-[5px] w-0.5 bg-line group-last:bottom-0 md:-bottom-6" />
+      <span aria-hidden className="absolute top-0 -bottom-4 left-1.25 w-0.5 bg-line group-last:bottom-0 md:-bottom-6" />
       <span
         aria-hidden
         className={cn(
@@ -80,12 +80,12 @@ export function RoleCard({ role, presentLabel, detailed = false }: Props) {
       {detailed && (
         <>
           {role.summary && (
-            <p className="mt-4 text-small text-muted md:text-base md:leading-[26px]">
+            <p className="mt-4 text-reading text-muted">
               <Marked text={role.summary} />
             </p>
           )}
           {role.highlights && (
-            <ul className="mt-4 grid list-disc gap-2 pl-4 text-small text-muted marker:text-line-strong md:pl-[18px] md:text-base md:leading-[26px]">
+            <ul className="mt-4 grid list-disc gap-2 pl-4 text-reading text-muted marker:text-line-strong md:pl-4.5">
               {role.highlights.map((item) => (
                 <li key={item} className="pl-1 md:pl-0">
                   <Marked text={item} />

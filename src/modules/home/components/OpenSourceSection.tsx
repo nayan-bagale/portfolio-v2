@@ -31,17 +31,17 @@ function OpenSourceCard({ project, index }: { project: OpenSourceProject; index:
       <ol className="oss-track relative mt-8 grid gap-7 pl-9 md:mt-12 md:gap-12 md:pl-14">
         <span
           aria-hidden
-          className="absolute top-[11px] bottom-[11px] left-1.5 w-[3px] rounded-full bg-line md:top-4 md:bottom-4 md:left-2 md:w-1"
+          className="absolute top-2.75 bottom-2.75 left-1.5 w-0.75 rounded-full bg-line md:top-4 md:bottom-4 md:left-2 md:w-1"
         />
         <span
           aria-hidden
-          className="oss-fill absolute top-[11px] bottom-[11px] left-1.5 w-[3px] rounded-full bg-accent md:top-4 md:bottom-4 md:left-2 md:w-1"
+          className="oss-fill absolute top-2.75 bottom-2.75 left-1.5 w-0.75 rounded-full bg-accent md:top-4 md:bottom-4 md:left-2 md:w-1"
         />
         {project.pullRequests.map((pr, prIndex, list) => (
           <li key={pr.number} className="relative text-lead">
             <span
               aria-hidden
-              className="oss-dot absolute top-[3px] -left-9 size-4 rounded-full border-[3px] border-accent bg-accent md:top-1.5 md:-left-14 md:size-5"
+              className="oss-dot absolute top-0.75 -left-9 size-4 rounded-full border-[3px] border-accent bg-accent md:top-1.5 md:-left-14 md:size-5"
               style={{ "--r": list.length > 1 ? prIndex / (list.length - 1) : 0 } as CSSProperties}
             />
             <a

@@ -134,10 +134,10 @@ export function SiteHeader() {
           scrolled ? "border-line bg-[var(--header-blur)] backdrop-blur-[14px]" : "border-transparent",
         )}
       >
-        <div className="mx-auto flex max-w-[1200px] items-center gap-6 px-6 py-3.5">
+        <div className="mx-auto flex max-w-page items-center gap-6 px-6 py-3.5">
           <Logo />
           <nav aria-label="Primary" className="mx-auto hidden md:block">
-            <ul ref={listRef} className="relative flex gap-5 min-[961px]:gap-7">
+            <ul ref={listRef} className="relative flex gap-5 lg:gap-7">
               {nav.map((item) => {
                 const id = sectionId(item.href);
                 const active = shownId === id;
@@ -180,13 +180,13 @@ export function SiteHeader() {
               <span
                 className={cn(
                   "absolute inset-x-3 top-4 h-[1.5px] bg-current transition-transform duration-500 ease-expo",
-                  open && "translate-y-[3px] rotate-45",
+                  open && "translate-y-0.75 rotate-45",
                 )}
               />
               <span
                 className={cn(
-                  "absolute inset-x-3 top-[22px] h-[1.5px] bg-current transition-transform duration-500 ease-expo",
-                  open && "-translate-y-[3px] -rotate-45",
+                  "absolute inset-x-3 top-5.5 h-[1.5px] bg-current transition-transform duration-500 ease-expo",
+                  open && "-translate-y-0.75 -rotate-45",
                 )}
               />
             </button>
