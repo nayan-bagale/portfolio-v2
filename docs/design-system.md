@@ -17,7 +17,7 @@ Warm, editorial, engineering-flavoured. Parchment and ink with one rust accent. 
 | `--accent`        | `accent`        | `#C2410C`   | `#FD6B36`   | Rust highlight: links, kicker dot, primary CTA |
 | `--on-accent`     | `on-accent`     | `#FFF7ED`   | `#1C1917`   | Text on an accent surface                      |
 | `--accent-soft`   | `accent-soft`   | accent 12%  | accent 14%  | Glows (hero, card spotlight)                   |
-| `--moss`          | `moss`          | `#15803D`   | `#79DB8D`   | Status dot, code strings                       |
+| `--moss`          | `moss`          | `#137537`   | `#79DB8D`   | Status dot, code strings. Keep at least 4.5:1 on `--card` |
 | `--header-blur`   | (use `var()`)   | bg 85%      | bg 80%      | Frosted header and back-to-top                 |
 
 Use them as Tailwind utilities: `bg-card`, `text-muted`, `border-line`, `text-accent`, `bg-ink`.

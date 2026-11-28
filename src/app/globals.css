@@ -14,7 +14,7 @@
   --accent: #c2410c;
   --on-accent: #fff7ed;
   --accent-soft: rgb(194 65 12 / 0.12);
-  --moss: #15803d;
+  --moss: #137537; /* 5.2:1 on --card, 5.4:1 on --bg (WCAG AA) */
   --header-blur: rgb(250 247 242 / 0.85);
   color-scheme: light;
 }
