@@ -124,6 +124,9 @@ Keep card grids at 2 columns until there is room for cards at least ~270px wide.
 - Easing: `ease-expo` = `cubic-bezier(0.22, 1, 0.36, 1)` for everything. Exception: CSS scroll timelines
   (`animation-timeline`) use `linear`, since their progress follows the scroll position.
 - Durations: colour 300ms; small transforms 400ms; card lift 500ms; reveals 900ms.
+- Page scroll is smoothed by Lenis (`<SmoothScroll>`, `lerp: 0.1`, wheel and trackpad only; touch stays native; off on `/blog` and blog posts). It drives the native scroll,
+  so sticky elements, scroll events and scroll timelines still work. It turns itself off for reduced motion.
+  Scroll from code with `useLenis()`, not `window.scrollTo`, or the jump is instant.
 - Tailwind v4 note: `translate`, `rotate` and `scale` are separate CSS properties. Use `transition`
   (covers them) or list them (`transition-[opacity,translate]`); `transition-transform` alone also works
   for these but not for colour.

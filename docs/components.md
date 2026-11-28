@@ -23,6 +23,7 @@ Import from the folder barrel: `import { Button, Pill } from "@/components/ui"`.
 | Component    | Props                              | Notes                                                   |
 | ------------ | ---------------------------------- | ------------------------------------------------------- |
 | `Reveal`     | `delay` (ms), `className`          | Fade-up once on scroll. Renders a wrapping `div`        |
+| `SmoothScroll` | none                             | Lenis smooth scrolling for the whole page (wheel and trackpad; touch stays native). Off on `/blog` and blog posts. Mounted once in `app/layout.tsx`. Use `useLenis()` from `lenis/react` to scroll in code or to `stop()`/`start()` while a menu locks the page |
 | `Spotlight`  | `className`                        | Card root with cursor glow; is `relative overflow-hidden` |
 | `WordReveal` | `text`, `className`                | Paragraph whose words light up while scrolling          |
 

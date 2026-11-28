@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { BackToTop, SiteFooter, SiteHeader } from "@/components/layout";
+import { SmoothScroll } from "@/components/motion";
 import { site } from "@/content/site";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <SiteFooter />
         <BackToTop />
+        <SmoothScroll />
       </body>
     </html>
   );

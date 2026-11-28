@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/ui";
 import { ThemeToggle } from "./ThemeToggle";
@@ -26,6 +27,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const lenis = useLenis();
   const [activeId, setActiveId] = useState<string | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const indicatorRef = useRef<HTMLLIElement>(null);
@@ -110,19 +112,22 @@ export function SiteHeader() {
     };
   }, [pathname]);
 
-  // Lock page scroll and allow Escape while the mobile menu is open.
+  // Lock page scroll and allow Escape while the mobile menu is open. Smooth scroll handles touch
+  // itself, so it is paused too.
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      lenis?.start();
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, lenis]);
 
   const menuLinks = [...nav, { label: "Contact", href: "/#contact" }];
 

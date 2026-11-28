@@ -73,6 +73,8 @@ The only allowed exception is `themeColor` in `src/app/layout.tsx`, which cannot
    One owner-approved exception: the nav underline in `SiteHeader` is tied to the scroll position (passive listener, rAF).
    Owner-approved: CSS scroll timelines (`animation-timeline`, such as the `.oss-*` open source timeline) use
    `linear`, because their progress follows the scroll position and is not a timed transition.
+   Owner-approved: Lenis (`lenis`) smooths page scrolling through `<SmoothScroll>` in the root layout. Scroll from
+   code with `useLenis()`, and pause it with `lenis.stop()` while something locks the page.
 9. **Internal links use `next/link`** (`Button` does this automatically for paths starting with `/`).
    External links get `target="_blank" rel="noopener noreferrer"`.
 10. **Accessibility is required:** visible focus (global `:focus-visible` is set), `aria-label` on icon-only

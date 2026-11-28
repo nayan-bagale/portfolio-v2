@@ -1,11 +1,13 @@
 "use client";
 
+import { useLenis } from "lenis/react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /** Floating button that appears after scrolling down. */
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
+  const lenis = useLenis();
 
   useEffect(() => {
     const onScroll = () => setVisible(window.scrollY > 800);
@@ -16,7 +18,7 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0 })}
+      onClick={() => (lenis ? lenis.scrollTo(0) : window.scrollTo({ top: 0 }))}
       aria-label="Back to top"
       tabIndex={visible ? 0 : -1}
       className={cn(
