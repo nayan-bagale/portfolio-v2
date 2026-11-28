@@ -105,6 +105,21 @@ Article hosted on this site:
 
 ## SEO
 
-Global metadata is in `src/app/layout.tsx` and reads from `site`. Each page exports its own `metadata`
-(title becomes `"<title> | Nayan Bagale"`). There is no Open Graph image yet; add
-`src/app/opengraph-image.(png|tsx)` when one is ready.
+Global metadata is in `src/app/layout.tsx` and reads from `site`. It holds the home page canonical URL
+and the Person and WebSite JSON-LD (built from `site` and `socials`).
+
+Every other page builds its metadata with `pageMetadata({ title, description, path })` from
+`src/content/site.ts`. It sets the page's own canonical URL, `og:url`, Open Graph and X titles
+(`"<title> | Nayan Bagale"`) and points to the shared image. Do not write `openGraph` or `twitter`
+by hand: a page object replaces the root one, so the image and site name would be lost.
+
+| File | Output |
+| --- | --- |
+| `src/app/opengraph-image.tsx` | 1200x630 share image. Reads the dark tokens from `globals.css` and loads Space Grotesk and JetBrains Mono from Google Fonts at build time (falls back to the default font offline). The portrait on the right is `site.portrait` |
+| `src/app/twitter-image.tsx` | Re-exports the Open Graph image |
+| `src/app/robots.ts` | `/robots.txt` |
+| `src/app/sitemap.ts` | `/sitemap.xml`. Lists the main pages and every local blog post. Add new public routes here |
+| `public/llms.txt` | Short site summary for AI search tools. Update it when pages change |
+
+The home `h1` starts with the eyebrow pill (`hero.eyebrow`), so it carries the name and role.
+Keep one `h1` per page.

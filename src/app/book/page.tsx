@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Accent, Container, Kicker, SectionTitle } from "@/components/ui";
 import { BookingEmbed } from "@/modules/book";
-import { booking } from "@/content/site";
+import { booking, pageMetadata } from "@/content/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: booking.metaTitle,
   description: booking.metaDescription,
-};
+  path: booking.href,
+});
 
 export default function BookPage() {
   return (

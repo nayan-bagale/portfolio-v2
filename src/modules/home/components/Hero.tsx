@@ -19,11 +19,12 @@ export function Hero() {
       />
       <Container className="relative grid items-center gap-12 md:gap-16 lg:grid-cols-[1.25fr_1fr]">
         <div>
-          <span className="fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-card px-2.5 py-1 font-mono text-micro tracking-[0.14em] text-muted uppercase md:mb-7 md:text-label md:gap-2.5 md:px-3.5 md:py-2 md:tracking-[0.25em]">
-            <PulseDot />
-            {hero.eyebrow}
-          </span>
           <h1 className="font-head text-display">
+            {/* Block-level pill, so the h1's large line height does not add space around it. */}
+            <span className="fade-up mb-5 flex w-fit items-center gap-2 rounded-full font-normal border border-line bg-card px-2.5 py-1 font-mono text-micro tracking-[0.14em] text-muted uppercase md:mb-7 md:text-label md:gap-2.5 md:px-3.5 md:py-2 md:tracking-[0.25em]">
+              <PulseDot />
+              {hero.eyebrow}
+            </span>
             {hero.headline.map((line, index) => (
               <span key={index} className="line-mask">
                 <span className="line-rise" style={{ "--i": index } as CSSProperties}>

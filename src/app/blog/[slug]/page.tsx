@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleBody, ArticlePage } from "@/modules/blog";
 import { getLocalPosts, getPostBySlug } from "@/content/posts";
+import { pageMetadata } from "@/content/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
-  return { title: post.title, description: post.summary };
+  return pageMetadata({ title: post.title, description: post.summary, path: `/blog/${slug}` });
 }
 
 export default async function BlogPostPage({ params }: Props) {

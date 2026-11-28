@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { BackToTop, SiteFooter, SiteHeader } from "@/components/layout";
 import { SmoothScroll } from "@/components/motion";
-import { site } from "@/content/site";
+import { site, socials } from "@/content/site";
 import { fontVariables } from "@/lib/fonts";
 import "./globals.css";
 
@@ -11,9 +11,11 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
+  // Home page values. Other pages set their own through `pageMetadata()`.
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: site.url,
+    url: "/",
     siteName: site.name,
     title: site.title,
     description: site.description,
@@ -33,11 +35,36 @@ export const viewport: Viewport = {
 // Runs before first paint: applies the saved theme and marks that JavaScript is on.
 const bootScript = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.dataset.js="1"`;
 
+// Person and WebSite schema for search engines. `<` is escaped so the JSON cannot close the script tag.
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+      jobTitle: site.role,
+      url: site.url,
+      image: new URL(site.portrait, site.url).href,
+      address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.countryCode },
+      sameAs: socials.filter((link) => link.href !== site.cvUrl).map((link) => link.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      publisher: { "@id": `${site.url}/#person` },
+    },
+  ],
+}).replace(/</g, "\\u003c");
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       </head>
       <body>
         <a

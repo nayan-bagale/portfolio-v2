@@ -1,11 +1,17 @@
+import type { Metadata } from "next";
 import type { NavItem, SocialLink } from "./types";
 
 export const site = {
   name: "Nayan Bagale",
   firstName: "Nayan",
   lastName: "Bagale",
-  role: "Software Engineer",
+  role: "Full Stack Engineer",
   location: "Pune, India",
+  /** Used by the Person schema (JSON-LD). */
+  city: "Pune",
+  countryCode: "IN",
+  /** Portrait used by the Person schema. */
+  portrait: "/nayan.jpg",
   url: "https://www.nayanbagale.me",
   title: "Nayan Bagale | Full stack engineer",
   description:
@@ -25,6 +31,22 @@ export const socials: SocialLink[] = [
   { label: "LeetCode", href: "https://leetcode.com/u/nayan-bagale/" },
   { label: "CV", href: site.cvUrl },
 ];
+
+/**
+ * Metadata for one page: its own canonical URL and social preview text.
+ * Child `openGraph` and `twitter` objects replace the root ones, so the shared fields are repeated here.
+ */
+export function pageMetadata({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+  const fullTitle = `${title} | ${site.name}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    // The root image files (src/app/opengraph-image.tsx, twitter-image.tsx) are not inherited once a page sets these objects.
+    openGraph: { type: "website", siteName: site.name, url: path, title: fullTitle, description, images: "/opengraph-image" },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: "/twitter-image" },
+  };
+}
 
 export const nav: NavItem[] = [
   { label: "Experience", href: "/#work" },

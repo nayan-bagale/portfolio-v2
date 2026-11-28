@@ -10,7 +10,8 @@ export type CodeEntry = {
 };
 
 export const hero = {
-  eyebrow: "Software engineer · India",
+  /** Part of the page's h1, so it carries the name and role for search engines. */
+  eyebrow: "Nayan Bagale · Full stack engineer",
   /** One inner array per line of the headline. */
   headline: [
     [{ text: "I build products" }],

@@ -72,7 +72,8 @@ Follow these recipes so new work matches the existing system. Background referen
 
 1. Create `src/modules/<name>/` with a `<Name>Page.tsx` that arranges sections, a `components/` folder and
    an `index.ts`. Start the first section with `pt-40` so content clears the fixed header.
-2. Create `src/app/<route>/page.tsx` that exports `metadata` and returns the page component. Keep it thin.
+2. Create `src/app/<route>/page.tsx` that exports `metadata = pageMetadata({ title, description, path })`
+   (from `@/content/site`) and returns the page component. Keep it thin. Add the route to `src/app/sitemap.ts`.
 3. Header, footer and fonts come from `src/app/layout.tsx`; do not repeat them.
 
 ## Recipe: new blog post

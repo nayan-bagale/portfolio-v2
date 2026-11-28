@@ -1,0 +1,16 @@
+# Nayan Bagale
+
+> Full stack engineer in Pune, India. Builds web and desktop products end to end with React, TypeScript, Next.js, GraphQL, Electron and Node.js.
+
+## Pages
+
+- [Home](https://www.nayanbagale.me/): about, experience, skills, projects, open source and writing
+- [Experience](https://www.nayanbagale.me/experience): work history in detail
+- [Blog](https://www.nayanbagale.me/blog): articles on frontend, backend and building products
+
+## Links
+
+- [GitHub](https://github.com/nayan-bagale)
+- [LinkedIn](https://www.linkedin.com/in/nayan-bagale)
+- [X](https://x.com/nayan_bagale)
+- [LeetCode](https://leetcode.com/u/nayan-bagale/)
