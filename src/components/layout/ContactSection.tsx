@@ -4,6 +4,12 @@ import { Reveal } from "@/components/motion";
 import { contact } from "@/content/home";
 import { contactHref, site } from "@/content/site";
 
+/** mailto link that opens the visitor's mail app with the subject and body already filled in. */
+const mailtoHref = (email: string) => {
+  const { subject, body } = contact.emailTemplate;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+};
+
 /** Dark closing block with the portrait and the contact buttons. */
 export function ContactSection() {
   return (
@@ -41,11 +47,23 @@ export function ContactSection() {
                   {contact.primaryCta}
                 </Button>
                 {site.cvUrl && (
-                  <Button href={site.cvUrl} variant="ghost" tone="inverse" arrow="down">
+                  <Button href={site.cvUrl} variant="ghost" tone="inverse">
                     {contact.cvCta}
                   </Button>
                 )}
               </div>
+              {/* Email as a quiet text line under the two buttons, so the address is visible and easy to copy. */}
+              {site.email && (
+                <p className="mt-5 text-caption text-bg/60 md:mt-6 md:text-sm">
+                  {contact.emailLead}{" "}
+                  <a
+                    href={mailtoHref(site.email)}
+                    className="font-medium text-bg underline decoration-accent decoration-2 underline-offset-4 transition-colors duration-300 ease-expo hover:text-accent"
+                  >
+                    {site.email}
+                  </a>
+                </p>
+              )}
             </div>
           </div>
         </div>

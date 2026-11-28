@@ -15,13 +15,11 @@ export const site = {
   url: "https://www.nayanbagale.me",
   title: "Nayan Bagale | Full stack engineer",
   description:
-    "Nayan Bagale is a full stack engineer in Pune building web products end to end, from interface to API to system design. Open to new roles and collaborations.",
-  availability: "Open to roles",
-  /** Set your email to turn the contact buttons into mailto links. */
-  email: "",
-  cvUrl: "https://drive.google.com/file/d/1OrDa_mCZ-MFe_3-4Ym_PEAgod_k8GzI5/view?usp=sharing",
+    "Full stack engineer building web apps, desktop apps, APIs and AI-powered features end to end, from clean interfaces to reliable backend systems. Open to new roles.",
+  /** Adds an "Email me" mailto button to the contact section. Leave empty to hide it. */
+  email: "nvbagale@gmail.com",
+  cvUrl: "https://drive.google.com/file/d/1aj4Ysiz2T1XRpcF-JOltV1Lfn5sS76Ww/view?usp=sharing",
   footerNote: ["Software engineer in India.", "Building products from interface to infrastructure."],
-  headerCta: "Book a call",
 } as const;
 
 export const socials: SocialLink[] = [
@@ -54,6 +52,7 @@ export const nav: NavItem[] = [
   { label: "Projects", href: "/#projects" },
   { label: "Open Source", href: "/#open-source" },
   { label: "Writing", href: "/#writing" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /** The /book page, where the hero "Book a call" button leads. Cal.com link: cal.com/<username>/<eventSlug>. */

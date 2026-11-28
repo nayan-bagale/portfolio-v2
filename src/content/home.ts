@@ -57,6 +57,29 @@ export const contact = {
   title: { before: "Let's build something ", accent: "exceptional." },
   text: "I would love to hear about your projects and how I could help. Want to collaborate, or just say hi? Reach out.",
   primaryCta: "Book a call",
-  cvCta: "Download CV",
+  /** Text before the email address under the buttons. Shown only when `site.email` is set. */
+  emailLead: "Or write to me at",
+  /** Pre-filled subject and body of the email the link opens. Plain text; line breaks are kept. */
+  emailTemplate: {
+    subject: "Hello Nayan, let's work together",
+    body: [
+      "Hi Nayan,",
+      "",
+      "I'd like to talk about:",
+      "[ ] A full-time role",
+      "[ ] A freelance project",
+      "[ ] A collaboration",
+      "[ ] Something else",
+      "",
+      "A few details:",
+      "",
+      "",
+      "Name / company:",
+      "",
+      "Thanks,",
+    ].join("\n"),
+  },
+  /** Opens the CV on Google Drive in a new tab, so it says "View", not "Download". */
+  cvCta: "View CV",
   photo: { src: "/nayan.jpg", alt: "Portrait of Nayan Bagale" },
 };

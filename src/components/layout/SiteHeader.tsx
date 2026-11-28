@@ -22,7 +22,10 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const pageSection = (pathname: string) =>
   pathname.startsWith("/blog") ? "writing" : pathname.startsWith("/experience") ? "work" : null;
 
-/** Fixed top bar: logo, section links, status, contact button, theme toggle and mobile menu. */
+/**
+ * Fixed top bar: logo, section links, theme toggle and mobile menu.
+ * Desktop/tablet links and the mobile menu both come from `nav`, so every screen shows the same links.
+ */
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -129,8 +132,6 @@ export function SiteHeader() {
     };
   }, [open, lenis]);
 
-  const menuLinks = [...nav, { label: "Contact", href: "/#contact" }];
-
   return (
     <>
       <header
@@ -207,7 +208,7 @@ export function SiteHeader() {
           open ? "visible opacity-100" : "invisible opacity-0",
         )}
       >
-        {menuLinks.map((item, index) => (
+        {nav.map((item, index) => (
           <Link
             key={item.href}
             href={item.href}

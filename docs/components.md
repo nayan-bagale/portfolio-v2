@@ -33,11 +33,11 @@ Because `Reveal` adds a wrapper, cards inside grids should be `h-full`.
 
 | Component        | Data source                         | Notes                                                    |
 | ---------------- | ----------------------------------- | -------------------------------------------------------- |
-| `SiteHeader`     | `content/site.ts` (`nav`)           | Client. In `layout.tsx`. One underline whose position is tied to the scroll: it sits under the link of the section crossing a line 35% down the screen and glides to the next link over the last 360px before that section arrives (owner-approved scroll listener, rAF, transform only). On `/blog` it sits under Writing, on `/experience` under Experience. Right side: only `ThemeToggle` (and the menu button on phones); the status line and "Book a call" button were removed by the owner |
+| `SiteHeader`     | `content/site.ts` (`nav`)           | Client. In `layout.tsx`. One underline whose position is tied to the scroll: it sits under the link of the section crossing a line 35% down the screen and glides to the next link over the last 360px before that section arrives (owner-approved scroll listener, rAF, transform only). On `/blog` it sits under Writing, on `/experience` under Experience. Right side: only `ThemeToggle` (and the menu button on phones); the status line and "Book a call" button were removed by the owner. The bar and the phone menu render the same `nav` list (ending with Contact), so no link is missing on any screen |
 | `SiteFooter`     | `content/site.ts`                   | In `layout.tsx`                                          |
 | `BackToTop`      | none                                | Client. In `layout.tsx`                                  |
 | `ThemeToggle`    | none                                | Client. Sets `data-theme`, saves to localStorage. Round icon button with `border-line`; `border-line-strong` and `bg-card` on hover |
-| `ContactSection` | `content/home.ts` (`contact`)       | `id="contact"`; inverted surface with the portrait. Used by home and blog pages |
+| `ContactSection` | `content/home.ts` (`contact`)       | `id="contact"`; inverted surface with the portrait. Buttons: Book a call and View CV (opens `site.cvUrl` in a new tab), then a `mailto:` line with the address when `site.email` is set. Used by home and blog pages |
 
 ## Book module (`src/modules/book`)
 
