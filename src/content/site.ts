@@ -13,7 +13,7 @@ export const site = {
   /** Portrait used by the Person schema. */
   portrait: "/nayan.jpg",
   url: "https://www.nayanbagale.me",
-  title: "Nayan Bagale | Full stack engineer",
+  title: "Nayan Bagale | Full Stack Engineer",
   description:
     "Full stack engineer building web apps, desktop apps, APIs and AI-powered features end to end, from clean interfaces to reliable backend systems. Open to new roles.",
   /** Adds an "Email me" mailto button to the contact section. Leave empty to hide it. */
