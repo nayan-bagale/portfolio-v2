@@ -34,7 +34,7 @@ Because `Reveal` adds a wrapper, cards inside grids should be `h-full`.
 | Component        | Data source                         | Notes                                                    |
 | ---------------- | ----------------------------------- | -------------------------------------------------------- |
 | `SiteHeader`     | `content/site.ts` (`nav`)           | Client. In `layout.tsx`. One underline whose position is tied to the scroll: it sits under the link of the section crossing a line 35% down the screen and glides to the next link over the last 360px before that section arrives (owner-approved scroll listener, rAF, transform only). On `/blog` it sits under Writing, on `/experience` under Experience. Right side: only `ThemeToggle` (and the menu button on phones); the status line and "Book a call" button were removed by the owner. The bar and the phone menu render the same `nav` list (ending with Contact), so no link is missing on any screen |
-| `SiteFooter`     | `content/site.ts`                   | In `layout.tsx`                                          |
+| `SiteFooter`     | `content/site.ts`                   | In `layout.tsx`. The bottom row has the copyright and, when `site.previousVersion.url` is set, a "Previous version ↗" link to the old portfolio (new tab) |
 | `BackToTop`      | none                                | Client. In `layout.tsx`                                  |
 | `ThemeToggle`    | none                                | Client. Sets `data-theme`, saves to localStorage. Round icon button with `border-line`; `border-line-strong` and `bg-card` on hover |
 | `ContactSection` | `content/home.ts` (`contact`)       | `id="contact"`; inverted surface with the portrait. Buttons: Book a call and View CV (opens `site.cvUrl` in a new tab), then a `mailto:` line with the address when `site.email` is set. Used by home and blog pages |
@@ -71,7 +71,7 @@ Sections:
 | `Hero`              | `content/home.ts` (`hero`)          | `id="top"`                                               |
 | `MarqueeBand`       | `content/home.ts` (`marquee`)       | Two opposing strips                                      |
 | `TaglineSection`    | `content/home.ts` (`tagline`)       | Not on the home page right now (owner removed it); kept for reuse |
-| `ExperienceSection` | `content/experience.ts`             | `id="work"`; `CompanyBlock`s without details, then a centered "Full experience →" row link to `/experience` (same style as "All posts" in `WritingSection`). From `lg`: two columns, sticky heading on the left with the `tagline` text from `content/home.ts` under it (desktop only) |
+| `ExperienceSection` | `content/experience.ts`             | `id="work"`; `CompanyBlock`s without details, then a centered "Full experience →" row link to `/experience` (same style as "All posts" in `WritingSection`). From `lg`: two columns, sticky heading on the left with `experienceCopy.highlight` (one proof line from the latest role, `content/experience.ts`) under it (desktop only). The heading's aside is `experienceCopy.aside` |
 | `SkillsSection`     | `content/skills.ts`                 | `id="skills"`                                            |
 | `ProjectsSection`   | `content/projects.ts`               | `id="projects"`; skips projects with `hidden: true` (they stay in content) |
 | `OpenSourceSection` | `content/open-source.ts`            | `id="open-source"`; PR timeline fills on scroll (`.oss-*` CSS, scroll timeline, no JS) |

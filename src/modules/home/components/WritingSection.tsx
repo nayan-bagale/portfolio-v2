@@ -14,7 +14,7 @@ export function WritingSection({ limit = 3 }: { limit?: number }) {
           kicker="Writing"
           title={
             <>
-              Notes from what <Accent>I build.</Accent>
+              Notes on <Accent>frontend and JavaScript.</Accent>
             </>
           }
         />

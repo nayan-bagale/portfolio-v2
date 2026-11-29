@@ -5,7 +5,7 @@ export const projects: Project[] = [
     name: "Skydock",
     category: "Web app",
     description:
-      "A macOS inspired web app that brings a desktop experience to the browser, with draggable apps, a nested file system, and smooth animations. Files live in AWS S3 and the app runs on EC2.",
+      "A macOS-inspired desktop in the browser, with draggable apps and a nested file system. Files live in AWS S3 and the app runs on EC2.",
     stack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "AWS S3", "AWS EC2"],
     live: "https://skydock.nayanbagale.me/",
     code: "https://github.com/nayan-bagale/SkyDock",
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     hidden: true,
     category: "Education",
     description:
-      "A virtual classroom platform with real time communication, automated attendance tracking, and analytics. It supports live video classes and resource sharing.",
+      "A virtual classroom platform with real-time communication, automated attendance tracking, and analytics. It supports live video classes and resource sharing.",
     stack: ["Next.js", "PostgreSQL", "WebRTC", "Socket.IO"],
     live: "https://nex-ed-web.vercel.app/",
     code: "https://github.com/nayan-bagale/nex-ed",

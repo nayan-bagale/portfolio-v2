@@ -17,7 +17,7 @@ export const experience: Role[] = [
       "Improved app responsiveness by moving heavy background work into **Web Workers and Service Workers**.",
       "Designed **offline-first storage** with **IndexedDB**, and **real-time desktop state** that combines API data with live event streams.",
       "Improved **accessibility** with keyboard navigation, focus management, and screen-reader-friendly interactions.",
-      "Owned key modules end to end as **Module Owner**, from technical design and release planning to production fixes, held to **SonarQube quality gates**.",
+      "Owned key modules end to end as **Module Owner**, from technical design and release planning to production fixes. Kept every release within **SonarQube quality gates**.",
       "**Mentored junior developers** through code reviews and design discussions, and worked with product, design, and backend teams to turn requirements into solutions.",
     ],
     stack: [
@@ -43,15 +43,14 @@ export const experience: Role[] = [
     location: "Pune",
     logo: "/cloudoptimo_logo.jpeg",
     highlights: [
-      "Architected and built a scalable web app on the **Carbon Design System**, with a focus on consistency, accessibility, and performance.",
-      "Engineered a **Document Management System** with **real time status tracking**, team assignments, and secure file handling.",
-      "Built **APIs with Java** for an **Inventory Management System**.",
-      "Integrated **Keycloak authentication** with **role based access control**.",
-      "Worked with backend developers on **Java and MySQL** to keep data integration smooth.",
-      "Migrated an app to **Next.js**, improving scalability, SEO, and load performance.",
+      "Built the product's web app on IBM's **Carbon Design System**.",
+      "Engineered a **Document Management System** with **real-time status tracking**, team assignments, and secure file handling.",
+      "Built **Java (Spring Boot) APIs** for an **inventory management system**, working with the backend team on the **MySQL** data layer.",
+      "Integrated **Keycloak authentication** with **role-based access control (RBAC)**.",
+      "Migrated an app to **Next.js**, improving SEO and load performance.",
       "Built a **cost calculator for AWS EC2 and Azure VMs** so teams can analyze and optimize cloud spend.",
     ],
-    stack: ["Next.js", "Carbon Design System", "Keycloak", "Java", "MySQL"],
+    stack: ["Next.js", "Carbon Design System", "Keycloak", "Java", "Spring Boot", "MySQL"],
   },
   {
     period: "Aug 2023 – Feb 2024",
@@ -61,30 +60,34 @@ export const experience: Role[] = [
     location: "Remote",
     logo: "/edifition_logo.jpeg",
     highlights: [
-      "Built a comprehensive web page with **Next.js, React, Tailwind CSS, and Framer Motion** alongside a small team.",
+      "Built the company website with **Next.js, React, Tailwind CSS, and Framer Motion** in a small team.",
       "Added a **CMS** to streamline content updates.",
       "Set up a **PostgreSQL** database with **Drizzle ORM**.",
-      "Optimized application performance, resulting in a **3x improvement**.",
+      "Made the website **3x faster** by optimizing its **images and fonts**.",
     ],
     stack: ["Next.js", "React", "PostgreSQL", "Drizzle ORM"],
   },
 ];
 
-/** Labels of the experience list on the home page. */
+/** Copy and labels of the experience section on the home page. */
 export const experienceCopy = {
+  /** Under the section heading, on every screen. */
+  aside: "Web, desktop, and backend work, from design review to production.",
+  /** Desktop only, under the heading in the left column. One line of proof from the latest role. */
+  highlight:
+    "Most recently: a cross-platform font management app for web and Electron, shipped in 6 languages.",
   present: "Present",
   fullLabel: "Full experience",
   fullHref: "/experience",
 };
 
-/** The /experience page. The tagline is the "What I care about" line from the home page. */
+/** The /experience page. */
 export const experiencePage = {
   metaTitle: "Experience",
   metaDescription: "Nayan Bagale's work experience: roles, companies, what was built and the stack used.",
   kicker: "Experience",
-  title: { before: "Where I have ", accent: "shipped." },
-  tagline:
-    "I build products that feel fast to users, stay solid on the server, and remain simple to change as they grow.",
+  title: { before: "Where I've ", accent: "shipped." },
+  tagline: "Web, desktop and backend work, from design review to production.",
   counters: {
     organizations: "Organizations",
     roles: "Roles",

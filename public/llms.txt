@@ -6,7 +6,7 @@
 
 - [Home](https://www.nayanbagale.me/): about, experience, skills, projects, open source and writing
 - [Experience](https://www.nayanbagale.me/experience): work history in detail
-- [Blog](https://www.nayanbagale.me/blog): articles on frontend, backend and building products
+- [Blog](https://www.nayanbagale.me/blog): articles on frontend and JavaScript
 
 ## Links
 

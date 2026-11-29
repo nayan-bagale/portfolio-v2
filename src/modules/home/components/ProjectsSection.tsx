@@ -19,7 +19,7 @@ export function ProjectsSection() {
               Things I&apos;m <Accent>proud</Accent> of building.
             </>
           }
-          aside="Building is my favorite way to understand a concept. Each project was a step forward."
+          aside="Building is how I learn a concept properly."
         />
         <div className={cn("grid gap-4", shown.length > 1 && "md:grid-cols-2")}>
           {shown.map((project, index) => (

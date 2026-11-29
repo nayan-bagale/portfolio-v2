@@ -17,8 +17,9 @@ export const posts: Post[] = [
   {
     title: "Factory Functions in JavaScript",
     topic: "JavaScript",
+    date: "Sep 2023",
     summary:
-      "Why many JavaScript developers like factory functions: they create objects without classes or the new keyword, which keeps code simpler and faster.",
+      "Why many JavaScript developers like factory functions: they create objects without classes or the new keyword, which keeps code simple and avoids issues with the this keyword.",
     href: "https://nayan-bagale.hashnode.dev/factory-functions-in-javascript",
   },
 ];

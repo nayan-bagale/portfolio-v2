@@ -15,11 +15,13 @@ export const site = {
   url: "https://www.nayanbagale.me",
   title: "Nayan Bagale | Full Stack Engineer",
   description:
-    "Full stack engineer building web apps, desktop apps, APIs and AI-powered features end to end, from clean interfaces to reliable backend systems. Open to new roles.",
-  /** Adds an "Email me" mailto button to the contact section. Leave empty to hide it. */
+    "Full stack engineer building web apps, desktop apps and APIs end to end, from clean interfaces to reliable backend systems. Open to new roles.",
+  /** Adds an "Or write to me at" mailto line under the contact section buttons. Leave empty to hide it. */
   email: "nvbagale@gmail.com",
   cvUrl: "https://drive.google.com/file/d/1aj4Ysiz2T1XRpcF-JOltV1Lfn5sS76Ww/view?usp=sharing",
-  footerNote: ["Software engineer in India.", "Building products from interface to infrastructure."],
+  footerNote: ["Full stack engineer in India.", "Building products from interface to API."],
+  /** The old portfolio, linked from the footer. Leave empty to hide the link. */
+  previousVersion: { label: "Previous version", url: "https://v1.nayanbagale.me" },
 } as const;
 
 export const socials: SocialLink[] = [

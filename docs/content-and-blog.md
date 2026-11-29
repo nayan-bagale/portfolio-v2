@@ -5,7 +5,7 @@ All text and data are in `src/content`. Components never contain copy. Types are
 
 | File            | Exports                                   | Edits you make here                                   |
 | --------------- | ----------------------------------------- | ----------------------------------------------------- |
-| `site.ts`       | `site`, `socials`, `nav`, `booking`, `contactHref` | Name, SEO title/description, email, CV, profile links, header links (`nav`: one list for the desktop/tablet bar and the mobile menu, ending with Contact), the /book page and its Cal.com link. `contactHref` (hero and contact "Book a call" buttons) points to the Cal.com page (`booking.callUrl`) |
+| `site.ts`       | `site`, `socials`, `nav`, `booking`, `contactHref` | Name, SEO title/description, email, CV, old portfolio link (`previousVersion`, footer), profile links, header links (`nav`: one list for the desktop/tablet bar and the mobile menu, ending with Contact), the /book page and its Cal.com link. `contactHref` (hero and contact "Book a call" buttons) points to the Cal.com page (`booking.callUrl`) |
 | `home.ts`       | `hero`, `marquee`, `tagline`, `contact`   | Headline, intro, code card, marquee words, tagline, contact block |
 | `experience.ts` | `experience: Role[]`                      | Jobs, newest first                                    |
 | `skills.ts`     | `skills: SkillGroup[]`                    | Skill cards (`featured: true` fills one with accent)  |

@@ -11,10 +11,10 @@ export function BlogIndexPage({ posts }: { posts: Post[] }) {
         <Container>
           <Kicker>Blog</Kicker>
           <SectionTitle as="h1">
-            Notes from what <Accent>I build.</Accent>
+            Notes on <Accent>frontend and JavaScript.</Accent>
           </SectionTitle>
           <p className="mt-6 max-w-intro text-lead text-body">
-            Short, practical write-ups on frontend, backend and the things I learn while shipping.
+            Short, practical write-ups on frontend and the things I learn while shipping.
           </p>
           <div className="mt-14 border-t border-line">
             {posts.map((post) => (

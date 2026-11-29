@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Accent, Container } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { experience, experienceCopy } from "@/content/experience";
-import { tagline } from "@/content/home";
 import { CompanyBlock, groupByCompany } from "./CompanyBlock";
 import { SectionHeader } from "./SectionHeader";
 
@@ -23,11 +22,11 @@ export function ExperienceSection() {
                   Two years of owning features <Accent>end to end.</Accent>
                 </>
               }
-              aside="Web, desktop, and backend work, from design review to production."
+              aside={experienceCopy.aside}
             />
             {/* Desktop only: fills the left column under the heading. */}
             <p className="hidden border-t border-line pt-8 font-head text-card-title text-muted lg:block">
-              {tagline.text}
+              {experienceCopy.highlight}
             </p>
           </div>
           <div className="max-w-narrow border-b border-line lg:max-w-none">

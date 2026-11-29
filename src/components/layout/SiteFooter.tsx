@@ -21,11 +21,25 @@ export function SiteFooter() {
           aria-hidden
         >
           {site.firstName.toUpperCase()}
-          <sup className="align-top text-[0.22em]">®</sup>
         </div>
         <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-line pt-6 text-caption text-muted">
           <span>
             © {new Date().getFullYear()} {site.name}
+            {site.previousVersion.url && (
+              <>
+                <span aria-hidden className="mx-2">
+                  ·
+                </span>
+                <a
+                  href={site.previousVersion.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-300 ease-expo hover:text-accent"
+                >
+                  {site.previousVersion.label} ↗
+                </a>
+              </>
+            )}
           </span>
           <Link href="#top" className="transition-colors duration-300 hover:text-accent">
             Back to top ↑

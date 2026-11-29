@@ -11,7 +11,7 @@ export type CodeEntry = {
 
 export const hero = {
   /** Part of the page's h1, so it carries the name and role for search engines. */
-  eyebrow: "Nayan Bagale · Full stack engineer",
+  eyebrow: "Nayan Bagale · Full Stack Engineer",
   /** One inner array per line of the headline. */
   headline: [
     [{ text: "I build products" }],
@@ -20,7 +20,7 @@ export const hero = {
     [{ text: "and systems." }],
   ] as HeadlineSegment[][],
   intro:
-    "I am Nayan, a full stack engineer with 2+ years of experience building scalable, fast, and reliable web applications that are easy to use and maintain with modern web technologies.",
+    "I'm a full stack engineer with 2+ years of experience building web and desktop apps, from React interfaces to APIs, auth and offline-first data.",
   primaryCta: "Book a call",
   secondaryCta: { label: "See my work", href: "/#projects" },
   codeCard: {
@@ -44,18 +44,18 @@ export const hero = {
 
 export const marquee = {
   tech: ["React", "Node.js", "TypeScript", "Java", "Next.js", "GraphQL", "PostgreSQL", "AWS", "System design"],
-  companies: ["CentraLogic", "CloudOptimo", "Edifition", "Cal.com", "Open source"],
+  companies: ["CentraLogic", "CloudOptimo", "Edifition", "Cal.com"],
 };
 
 export const tagline = {
   kicker: "What I care about",
-  text: "I build products that feel fast to users, stay solid on the server, and remain simple to change as they grow.",
+  text: "Web, desktop and backend work, from design review to production.",
 };
 
 export const contact = {
   kicker: "Ready when you are",
-  title: { before: "Let's build something ", accent: "exceptional." },
-  text: "I would love to hear about your projects and how I could help. Want to collaborate, or just say hi? Reach out.",
+  title: { before: "Let's ", accent: "talk." },
+  text: "Hiring for a full stack or frontend role, or have a project in mind? Book a 15-minute call or email me.",
   primaryCta: "Book a call",
   /** Text before the email address under the buttons. Shown only when `site.email` is set. */
   emailLead: "Or write to me at",
