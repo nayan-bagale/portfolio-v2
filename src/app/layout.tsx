@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { Analytics } from "@vercel/analytics/next";
 import { BackToTop, SiteFooter, SiteHeader } from "@/components/layout";
 import { SmoothScroll } from "@/components/motion";
 import { site, socials } from "@/content/site";
@@ -34,6 +36,11 @@ export const viewport: Viewport = {
 
 // Runs before first paint: applies the saved theme and marks that JavaScript is on.
 const bootScript = `try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.dataset.js="1"`;
+
+// Analytics run only on the live site: Vercel sets VERCEL_ENV to "production" there, and to "preview" or
+// nothing on preview deploys and local builds. GA also needs NEXT_PUBLIC_GA_ID (the GA4 measurement ID).
+const isLive = process.env.VERCEL_ENV === "production";
+const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 // Person and WebSite schema for search engines. `<` is escaped so the JSON cannot close the script tag.
 const structuredData = JSON.stringify({
@@ -78,7 +85,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteFooter />
         <BackToTop />
         <SmoothScroll />
+        {isLive && <Analytics />}
       </body>
+      {isLive && gaId && <GoogleAnalytics gaId={gaId} />}
     </html>
   );
 }

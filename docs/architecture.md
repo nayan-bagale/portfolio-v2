@@ -90,6 +90,14 @@ choosing a page component and passing data.
 4. The same script sets `data-js="1"` on `<html>`. Scroll-reveal styles are scoped to `[data-js]`, so
    content is visible if JavaScript never runs.
 
+## Analytics
+
+`layout.tsx` loads Vercel Analytics (`@vercel/analytics`) and Google Analytics 4 (`@next/third-parties`)
+only when `VERCEL_ENV` is `"production"`, so preview deploys and local builds send nothing.
+GA also needs `NEXT_PUBLIC_GA_ID` (the `G-…` measurement ID, set in Vercel for Production; listed in `.env.example`) and is skipped
+when it is empty. The variable is read at build time, so redeploy after changing it.
+Vercel Analytics must also be enabled in the Vercel project's Analytics tab.
+
 ## Conventions
 
 - Named exports, one component per file, PascalCase file names.
