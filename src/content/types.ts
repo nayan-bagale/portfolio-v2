@@ -47,7 +47,10 @@ export type PreviewVideoSource = { webm: string; mp4?: string; poster: string };
 export type Project = {
   name: string;
   category: string;
+  /** One line under the name. */
   description: string;
+  /** Optional bullet list under the description. */
+  highlights?: string[];
   stack: string[];
   live?: string;
   code?: string;
@@ -60,6 +63,19 @@ export type Project = {
   preview?: { video?: PreviewVideoSource; src?: string; alt: string; placeholder: string };
   /** Keeps the project in content but leaves it off the site. */
   hidden?: boolean;
+};
+
+/** The "Currently building" strip under the projects grid. */
+export type CurrentlyBuilding = {
+  label: string;
+  /** One line on what is being built right now. */
+  text: string;
+  /** Optional link, such as a GitHub repo or profile. Leave empty to hide it. */
+  link: string;
+  linkLabel: string;
+  /** Shown as "<updatedLabel> <updatedAt>", such as "Updated Nov 2026". */
+  updatedLabel: string;
+  updatedAt: string;
 };
 
 export type PullRequest = {

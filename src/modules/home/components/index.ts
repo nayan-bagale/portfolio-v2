@@ -1,3 +1,4 @@
+export { BuildingStrip } from "./BuildingStrip";
 export { CodeCard } from "./CodeCard";
 export { CompanyBlock, fullTimeYears, groupByCompany, type CompanyGroup } from "./CompanyBlock";
 export { ExperienceSection } from "./ExperienceSection";

@@ -18,6 +18,7 @@ Warm, editorial, engineering-flavoured. Parchment and ink with one rust accent. 
 | `--on-accent`     | `on-accent`     | `#FFF7ED`   | `#1C1917`   | Text on an accent surface                      |
 | `--accent-soft`   | `accent-soft`   | accent 12%  | accent 14%  | Glows (hero, card spotlight)                   |
 | `--moss`          | `moss`          | `#137537`   | `#79DB8D`   | Status dot, code strings. Keep at least 4.5:1 on `--card` |
+| `--dot-close`, `--dot-minimize`, `--dot-zoom` | `dot-close`, `dot-minimize`, `dot-zoom` | `#FF5F57`, `#FEBC2E`, `#28C840` | same | macOS window buttons in the hero code card and the project preview frame, on hover only |
 | `--header-blur`   | (use `var()`)   | bg 85%      | bg 80%      | Frosted header and back-to-top                 |
 
 Use them as Tailwind utilities: `bg-card`, `text-muted`, `border-line`, `text-accent`, `bg-ink`.

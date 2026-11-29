@@ -15,6 +15,10 @@
   --on-accent: #fff7ed;
   --accent-soft: rgb(194 65 12 / 0.12);
   --moss: #137537; /* 5.2:1 on --card, 5.4:1 on --bg (WCAG AA) */
+  /* macOS window buttons, shown on hover in the project preview frame. Same in both themes. */
+  --dot-close: #ff5f57;
+  --dot-minimize: #febc2e;
+  --dot-zoom: #28c840;
   --header-blur: rgb(250 247 242 / 0.85);
   color-scheme: light;
 }
@@ -32,6 +36,9 @@
     --on-accent: #1c1917;
     --accent-soft: rgb(253 107 54 / 0.14);
     --moss: #79db8d;
+    --dot-close: #ff5f57;
+    --dot-minimize: #febc2e;
+    --dot-zoom: #28c840;
     --header-blur: rgb(15 14 11 / 0.8);
     color-scheme: dark;
   }
@@ -49,6 +56,9 @@
   --on-accent: #1c1917;
   --accent-soft: rgb(253 107 54 / 0.14);
   --moss: #79db8d;
+  --dot-close: #ff5f57;
+  --dot-minimize: #febc2e;
+  --dot-zoom: #28c840;
   --header-blur: rgb(15 14 11 / 0.8);
   color-scheme: dark;
 }
@@ -102,6 +112,9 @@
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-moss: var(--moss);
+  --color-dot-close: var(--dot-close);
+  --color-dot-minimize: var(--dot-minimize);
+  --color-dot-zoom: var(--dot-zoom);
 
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-head: var(--font-space-grotesk), system-ui, sans-serif;

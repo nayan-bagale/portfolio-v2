@@ -54,12 +54,13 @@ Parts live in `components/`.
 
 | Component       | Props                                              | Notes                                              |
 | --------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `CodeCard`      | `filename`, `name`, `entries: CodeEntry[]`         | Editor-style object printout (hero)                |
+| `BuildingStrip` | `item: CurrentlyBuilding`                          | Slim "Currently building" row under the projects grid: `PulseDot` (no pulse with reduced motion), mono label, one line, optional link (hidden when `link` is empty, new tab, 40px tap target) and "Updated <date>". Stacks on phones, one row from `md`. Data: `currentlyBuilding` in `content/projects.ts` |
+| `CodeCard`      | `filename`, `name`, `entries: CodeEntry[]`         | Editor-style object printout (hero). Window buttons turn red, yellow and green while the card is hovered |
 | `CompanyBlock`  | `group: CompanyGroup`, `presentLabel`, `detailed?` | Company header (logo or initials, name, location · total time, Present badge) and its `RoleCard`s. `detailed` shows each role's summary, highlights and stack. Same file: `groupByCompany(roles)`, `fullTimeYears(roles)` |
 | `FloatingChip`  | `icon`, `label`, `value`, `className` (position)   | Absolutely positioned; parent must be `relative`   |
 | `Marquee`       | `items`, `separator`, `reverse`, `size: "lg" \| "sm"`, `className` | `aria-hidden`; pauses on hover       |
 | `PreviewVideo`  | `video: PreviewVideoSource`, `label`               | Client. Silent looping clip for the preview frame: `preload="none"`, plays only while on screen (IntersectionObserver), poster only with reduced motion. Used by `ProjectCard` |
-| `ProjectCard`   | `project: Project`, `index`                        | `project.featured` → inverted card. `project.preview` → browser frame beside the text from `lg` (stacked below that), card spans both columns. Shows `preview.video` (`PreviewVideo`), else the `preview.src` GIF, else a dashed placeholder with `preview.placeholder` |
+| `ProjectCard`   | `project: Project`, `index`                        | `project.featured` → inverted card. `project.preview` → browser frame beside the text from `lg` (stacked below that), card spans both columns. The frame's window buttons turn red, yellow and green while the frame is hovered, and its address bar shows the host of `project.live` as plain text (the name when there is no live link). Shows `preview.video` (`PreviewVideo`), else the `preview.src` GIF, else a dashed placeholder with `preview.placeholder`. `project.highlights` → bullet list under the description. |
 | `RoleCard`      | `role: Role`, `presentLabel`, `detailed?`          | One position under a company: `<li>` with rail, dot (accent when current), title and "period · duration"; with `detailed`, also summary, highlights and stack. Also exports `parsePeriod`, `formatDuration`, `thisMonth` and `Marked` (renders `**keyword**` in `text-ink`) |
 | `SectionHeader` | `kicker`, `title: ReactNode`, `aside?`             | Opens every section; already wrapped in `Reveal`   |
 | `SkillCard`     | `skill: SkillGroup`, `index`                       | `skill.featured` → accent-filled card              |
@@ -73,7 +74,7 @@ Sections:
 | `TaglineSection`    | `content/home.ts` (`tagline`)       | Not on the home page right now (owner removed it); kept for reuse |
 | `ExperienceSection` | `content/experience.ts`             | `id="work"`; `CompanyBlock`s without details, then a centered "Full experience →" row link to `/experience` (same style as "All posts" in `WritingSection`). From `lg`: two columns, sticky heading on the left with `experienceCopy.highlight` (one proof line from the latest role, `content/experience.ts`) under it (desktop only). The heading's aside is `experienceCopy.aside` |
 | `SkillsSection`     | `content/skills.ts`                 | `id="skills"`                                            |
-| `ProjectsSection`   | `content/projects.ts`               | `id="projects"`; skips projects with `hidden: true` (they stay in content) |
+| `ProjectsSection`   | `content/projects.ts`               | `id="projects"`; skips projects with `hidden: true` (they stay in content); ends with `BuildingStrip` |
 | `OpenSourceSection` | `content/open-source.ts`            | `id="open-source"`; PR timeline fills on scroll (`.oss-*` CSS, scroll timeline, no JS) |
 | `WritingSection`    | `content/posts.ts`                  | `id="writing"`; prop `limit` (default 3); ends with a centered "All posts →" row link to `/blog` |
 

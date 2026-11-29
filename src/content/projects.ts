@@ -1,12 +1,26 @@
-import type { Project } from "./types";
+import type { CurrentlyBuilding, Project } from "./types";
+/** Strip under the projects grid. Edit the text, link and date here; the component reads only this. */
+export const currentlyBuilding: CurrentlyBuilding = {
+  label: "Currently building",
+  text: "AI tools with LLM APIs and RAG.",
+  link: "",
+  linkLabel: "Follow on GitHub",
+  updatedLabel: "Updated",
+  updatedAt: "Nov 2026",
+};
 
 export const projects: Project[] = [
   {
     name: "Skydock",
     category: "Web app",
-    description:
-      "A macOS-inspired desktop in the browser, with draggable apps and a nested file system. Files live in AWS S3 and the app runs on EC2.",
-    stack: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "AWS S3", "AWS EC2"],
+    description: "A MacOS-style desktop that runs in your browser.",
+    highlights: [
+      "Drag, resize and stack windows, with a dock, menu bar and start menu",
+      "8 built-in apps: Explorer, Notepad, Terminal, Camera, media players, PDF and image viewer",
+      "Virtual file system: files stored flat in AWS S3, nested folder tree modeled in PostgreSQL, with storage usage in the profile menu",
+      "Full stack: React and TypeScript frontend, Express API, PostgreSQL with Prisma. First deployed on AWS EC2, now on Vercel",
+    ],
+    stack: ["React", "TypeScript", "Express", "PostgreSQL", "Prisma", "AWS S3", "AWS EC2", "Vercel"],
     live: "https://skydock.nayanbagale.me/",
     code: "https://github.com/nayan-bagale/SkyDock",
     featured: true,

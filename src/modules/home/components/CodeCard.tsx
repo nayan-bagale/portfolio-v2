@@ -45,14 +45,22 @@ function renderValue(entry: CodeEntry): ReactNode {
   );
 }
 
+/** Hover colour of each window button, in macOS order: close, minimize, zoom. */
+const dotHover = ["group-hover/code:bg-dot-close", "group-hover/code:bg-dot-minimize", "group-hover/code:bg-dot-zoom"];
+
 /** Editor-style card that prints an object as highlighted code. */
 export function CodeCard({ filename, name, entries }: Props) {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-line bg-card shadow-[0_30px_60px_-30px_rgb(28_25_23/0.25)]">
+    <div className="group/code relative overflow-hidden rounded-3xl border border-line bg-card shadow-[0_30px_60px_-30px_rgb(28_25_23/0.25)]">
       <div className="flex items-center gap-1.5 border-b border-line px-4.5 py-3.5">
-        <i className="size-2.5 rounded-full bg-line-strong" />
-        <i className="size-2.5 rounded-full bg-line-strong" />
-        <i className="size-2.5 rounded-full bg-line-strong" />
+        {/* Window buttons: neutral until the card is hovered, then the macOS colours (same as the project preview). */}
+        {dotHover.map((hover) => (
+          <i
+            key={hover}
+            aria-hidden
+            className={`size-2.5 rounded-full bg-line-strong transition-colors duration-300 ease-expo ${hover}`}
+          />
+        ))}
         <span className="ml-auto font-mono text-label text-muted">{filename}</span>
       </div>
       <pre className="m-0 p-5 font-mono md:p-6 text-caption leading-6 font-medium whitespace-pre-wrap text-body">

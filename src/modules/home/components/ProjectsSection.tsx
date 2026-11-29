@@ -1,9 +1,10 @@
 import { Accent, Container } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { BuildingStrip } from "./BuildingStrip";
 import { ProjectCard } from "./ProjectCard";
 import { SectionHeader } from "./SectionHeader";
 import { Reveal } from "@/components/motion";
-import { projects } from "@/content/projects";
+import { currentlyBuilding, projects } from "@/content/projects";
 
 export function ProjectsSection() {
   // Projects marked `hidden` stay in content/projects.ts but are not shown.
@@ -28,6 +29,9 @@ export function ProjectsSection() {
             </Reveal>
           ))}
         </div>
+        <Reveal>
+          <BuildingStrip item={currentlyBuilding} />
+        </Reveal>
       </Container>
     </section>
   );

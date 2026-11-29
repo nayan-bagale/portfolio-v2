@@ -9,7 +9,7 @@ All text and data are in `src/content`. Components never contain copy. Types are
 | `home.ts`       | `hero`, `marquee`, `tagline`, `contact`   | Headline, intro, code card, marquee words, tagline, contact block |
 | `experience.ts` | `experience: Role[]`                      | Jobs, newest first                                    |
 | `skills.ts`     | `skills: SkillGroup[]`                    | Skill cards (`featured: true` fills one with accent)  |
-| `projects.ts`   | `projects: Project[]`                     | Side projects (`featured: true` inverts one)          |
+| `projects.ts`   | `projects: Project[]`, `currentlyBuilding` | Side projects (`featured: true` inverts one). `currentlyBuilding`: text, optional `link` (empty hides it) and `updatedAt` of the strip under the projects |
 | `posts.ts`      | `posts: Post[]` + helpers                 | Articles, newest first                                |
 
 ## Placeholders to replace
@@ -41,6 +41,7 @@ Keep each line short enough to fit the hero column at 84px (about 16 characters)
   name: "Project name",
   category: "Web app",
   description: "One or two sentences on what it does.",
+  highlights: ["…", "…"], // optional bullet list
   stack: ["Next.js", "PostgreSQL"],
   live: "https://…",   // optional
   code: "https://…",   // optional
